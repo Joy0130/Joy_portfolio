@@ -838,7 +838,7 @@
                     data-color="border-primary" data-text="text-primary">AI Skills & Workflows</a>
                 <a href="#certifications"
                     class="desktop-nav-link pb-1 border-b-[3px] border-transparent hover:text-primary hover:border-primary transition-all whitespace-nowrap"
-                    data-color="border-primary" data-text="text-primary">證照</a>
+                    data-color="border-primary" data-text="text-primary">證照與課程證書</a>
                 <a href="#contact" data-i18n="nav.contact"
                     class="desktop-nav-link pb-1 border-b-[3px] border-transparent hover:text-secondary hover:border-secondary transition-all"
                     data-color="border-secondary" data-text="text-secondary">聯絡我</a>
@@ -1227,11 +1227,11 @@
         </div>
     </section>
 
-    <!-- 證照與學習歷程 -->
+    <!-- 證照與課程證書 -->
     <section id="certifications" class="py-24 px-6 border-t border-hairline">
         <div class="max-w-7xl mx-auto">
             <div class="text-center mb-16">
-                <h2 class="text-3xl md:text-4xl font-bold tracking-tight mb-4 text-ink">證照與學習歷程</h2>
+                <h2 class="text-3xl md:text-4xl font-bold tracking-tight mb-4 text-ink">證照與課程證書</h2>
                 <p class="text-ink-mute font-light">Certifications</p>
                 <div class="h-1 w-16 bg-primary mx-auto mt-4 rounded-full"></div>
             </div>
@@ -1386,14 +1386,12 @@
         // 證照資料：type 'license' 為專業證照、'course' 為課程證書；featured 會顯示在「關於我」
         // 以下為示意資料，請替換成實際內容，圖片放在 assets/images/certs/
         const certifications = [
-            { id: 'license-1', type: 'license', name: '示意證照 1', issuer: '發證單位 A', date: '2025', image: './assets/images/certs/license-1.png', featured: true },
-            { id: 'license-2', type: 'license', name: '示意證照 2', issuer: '發證單位 B', date: '2025', image: './assets/images/certs/license-2.png', featured: true, verifyUrl: 'https://example.com' },
-            { id: 'license-3', type: 'license', name: '示意證照 3', issuer: '發證單位 C', date: '2024', image: './assets/images/certs/license-3.png', featured: true },
-            { id: 'license-4', type: 'license', name: '示意證照 4', issuer: '發證單位 A', date: '2024', image: './assets/images/certs/license-4.png' },
-            { id: 'license-5', type: 'license', name: '示意證照 5', issuer: '發證單位 B', date: '2024', image: './assets/images/certs/license-5.png' },
-            { id: 'license-6', type: 'license', name: '示意證照 6', issuer: '發證單位 C', date: '2023', image: './assets/images/certs/license-6.png' },
-            { id: 'license-7', type: 'license', name: '示意證照 7', issuer: '發證單位 A', date: '2023', image: './assets/images/certs/license-7.png' },
-            { id: 'license-8', type: 'license', name: '示意證照 8', issuer: '發證單位 B', date: '2022', image: './assets/images/certs/license-8.png' },
+            { id: 'license-1', type: 'license', name: 'IPASS：AI應用規劃師-初級能力鑑定 ', issuer: '經濟部', date: '2025', image: './assets/images/certs/IPASS.png', featured: true },
+            { id: 'license-2', type: 'license', name: '金融科技', issuer: '財務部', date: '2022', image: './assets/images/certs/金融科技.png', featured: true},
+            { id: 'license-3', type: 'license', name: 'Microsoft Technology Associate (MTA)', issuer: 'Microsoft', date: '2024', image: './assets/images/certs/Microsoft Technology Associate.png', featured: true },
+            { id: 'license-4', type: 'license', name: 'Software Development Fundamentals', issuer: 'Microsoft', date: '2024', image: './assets/images/certs/Software Development Fundamentals.png' },
+            { id: 'license-5', type: 'license', name: 'HTML5 Application Development Fundamentals', issuer: 'Microsoft', date: '2024', image: './assets/images/certs/HTML5 Application Development Fundamentals.png' },
+            { id: 'license-6', type: 'license', name: '基礎數位行銷資格認證', issuer: 'Google', date: '2019', image: './assets/images/certs/Google 數位學程.png' },
             { id: 'course-1', type: 'course', name: '示意課程 1', issuer: '開課單位 A', date: '2025-10', image: './assets/images/certs/course-1.png' },
             { id: 'course-2', type: 'course', name: '示意課程 2', issuer: '開課單位 B', date: '2025-08', image: './assets/images/certs/course-2.png' },
             { id: 'course-3', type: 'course', name: '示意課程 3', issuer: '開課單位 A', date: '2025-05', image: './assets/images/certs/course-3.png' },
@@ -1401,7 +1399,7 @@
             { id: 'course-5', type: 'course', name: '示意課程 5', issuer: '開課單位 B', date: '2024-11', image: './assets/images/certs/course-5.png' },
             { id: 'course-6', type: 'course', name: '示意課程 6', issuer: '開課單位 A', date: '2024-07', image: './assets/images/certs/course-6.png' },
             { id: 'course-7', type: 'course', name: '示意課程 7', issuer: '開課單位 C', date: '2024-03', image: './assets/images/certs/course-7.png' },
-            { id: 'course-8', type: 'course', name: '示意課程 8', issuer: '開課單位 B', date: '2023-12', image: './assets/images/certs/course-8.png' }
+            { id: 'course-8', type: 'course', name: 'Google Analytics (分析) 的基礎知識', issuer: 'Google', date: '2019', image: './assets/images/certs/Google Analytics (分析) 的基礎知識.png' }
         ];
 
         const projects = [
