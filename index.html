@@ -1210,6 +1210,27 @@
         </div>
     </section>
 
+    <!-- 證照與學習歷程 -->
+    <section id="certifications" class="py-24 px-6 border-t border-hairline">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold tracking-tight mb-4 text-ink">證照與學習歷程</h2>
+                <p class="text-ink-mute font-light">Certifications</p>
+                <div class="h-1 w-16 bg-primary mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="mb-16">
+                <h3 class="text-2xl font-bold text-ink mb-8">專業證照 (<span id="license-count"></span>)</h3>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-8" id="license-grid"></div>
+            </div>
+
+            <div>
+                <h3 class="text-2xl font-bold text-ink mb-8">課程證書</h3>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-8" id="course-grid"></div>
+            </div>
+        </div>
+    </section>
+
     <!-- 聯絡我區塊 -->
     <section id="contact" class="py-24 px-6 bg-canvas/80 backdrop-blur-md border-t border-hairline">
         <div class="max-w-3xl mx-auto text-center">
@@ -1334,6 +1355,27 @@
                 + '<text x="50%" y="50%" font-family="sans-serif" font-size="16" fill="#007bff" text-anchor="middle" dy=".3em">' + title + '</text></svg>';
             el.src = 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
         }
+
+        // 證照資料：type 'license' 為專業證照、'course' 為課程證書；featured 會顯示在「關於我」
+        // 以下為示意資料，請替換成實際內容，圖片放在 assets/images/certs/
+        const certifications = [
+            { id: 'license-1', type: 'license', name: '示意證照 1', issuer: '發證單位 A', date: '2025', image: './assets/images/certs/license-1.png', featured: true },
+            { id: 'license-2', type: 'license', name: '示意證照 2', issuer: '發證單位 B', date: '2025', image: './assets/images/certs/license-2.png', featured: true, verifyUrl: 'https://example.com' },
+            { id: 'license-3', type: 'license', name: '示意證照 3', issuer: '發證單位 C', date: '2024', image: './assets/images/certs/license-3.png', featured: true },
+            { id: 'license-4', type: 'license', name: '示意證照 4', issuer: '發證單位 A', date: '2024', image: './assets/images/certs/license-4.png' },
+            { id: 'license-5', type: 'license', name: '示意證照 5', issuer: '發證單位 B', date: '2024', image: './assets/images/certs/license-5.png' },
+            { id: 'license-6', type: 'license', name: '示意證照 6', issuer: '發證單位 C', date: '2023', image: './assets/images/certs/license-6.png' },
+            { id: 'license-7', type: 'license', name: '示意證照 7', issuer: '發證單位 A', date: '2023', image: './assets/images/certs/license-7.png' },
+            { id: 'license-8', type: 'license', name: '示意證照 8', issuer: '發證單位 B', date: '2022', image: './assets/images/certs/license-8.png' },
+            { id: 'course-1', type: 'course', name: '示意課程 1', issuer: '開課單位 A', date: '2025-10', image: './assets/images/certs/course-1.png' },
+            { id: 'course-2', type: 'course', name: '示意課程 2', issuer: '開課單位 B', date: '2025-08', image: './assets/images/certs/course-2.png' },
+            { id: 'course-3', type: 'course', name: '示意課程 3', issuer: '開課單位 A', date: '2025-05', image: './assets/images/certs/course-3.png' },
+            { id: 'course-4', type: 'course', name: '示意課程 4', issuer: '開課單位 C', date: '2025-02', image: './assets/images/certs/course-4.png' },
+            { id: 'course-5', type: 'course', name: '示意課程 5', issuer: '開課單位 B', date: '2024-11', image: './assets/images/certs/course-5.png' },
+            { id: 'course-6', type: 'course', name: '示意課程 6', issuer: '開課單位 A', date: '2024-07', image: './assets/images/certs/course-6.png' },
+            { id: 'course-7', type: 'course', name: '示意課程 7', issuer: '開課單位 C', date: '2024-03', image: './assets/images/certs/course-7.png' },
+            { id: 'course-8', type: 'course', name: '示意課程 8', issuer: '開課單位 B', date: '2023-12', image: './assets/images/certs/course-8.png' }
+        ];
 
         const projects = [
             {
@@ -2578,6 +2620,54 @@
             }).join('');
 
         }
+
+        function renderCertCard(cert, index) {
+            const safeName = cert.name.replace(/'/g, '');
+            return `
+                <article class="relative bg-canvas rounded-xl card-shadow overflow-hidden group">
+                    <div class="h-48 overflow-hidden relative bg-canvas-soft flex items-center justify-center">
+                        <img src="${cert.image}" alt="${cert.name}" width="400" height="250" loading="lazy" class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105" onerror="imgFallback(this, '${safeName}')">
+                        <div class="absolute inset-0 bg-primary opacity-0 group-hover:opacity-5 transition-opacity"></div>
+                        <div class="absolute bottom-3 left-3 flex flex-wrap gap-2 z-10">
+                            <span class="bg-black/60 text-white text-xs px-2.5 py-1 rounded-full backdrop-blur-sm font-medium">${cert.issuer}</span>
+                        </div>
+                    </div>
+                    <hr class="border-t border-hairline">
+                    <div class="p-6">
+                        <h4 id="cert-title-${cert.id}" class="text-lg font-bold mb-2 text-ink group-hover:text-primary transition-colors">${cert.name}</h4>
+                        <div class="flex items-center justify-between gap-3">
+                            <p class="text-ink-mute text-xs font-light">${cert.date}</p>
+                            ${cert.verifyUrl ? `<a href="${cert.verifyUrl}" target="_blank" rel="noopener" class="cert-verify-link relative z-30 text-primary text-xs font-semibold hover:underline">驗證 →</a>` : ''}
+                        </div>
+                    </div>
+                    <button type="button" class="project-card-button absolute inset-0 z-20 w-full h-full rounded-xl" data-cert-type="${cert.type}" data-cert-index="${index}" aria-labelledby="cert-title-${cert.id}"></button>
+                </article>
+            `;
+        }
+
+        function renderCertifications() {
+            ['license', 'course'].forEach(type => {
+                const list = certifications.filter(cert => cert.type === type);
+                document.getElementById(`${type}-grid`).innerHTML = list.map(renderCertCard).join('');
+            });
+            document.getElementById('license-count').textContent = certifications.filter(cert => cert.type === 'license').length;
+        }
+
+        ['license-grid', 'course-grid'].forEach(gridId => {
+            const grid = document.getElementById(gridId);
+            grid.addEventListener('click', (event) => {
+                const button = event.target.closest('[data-cert-index]');
+                if (!button) return;
+                // 用卡片上實際顯示的圖片（壞圖時是佔位圖），避免 lightbox 出現破圖
+                const gallery = [...grid.querySelectorAll('article')].map(article => {
+                    const img = article.querySelector('img');
+                    return { src: img.currentSrc || img.src, caption: img.alt };
+                });
+                openLightbox(Number(button.dataset.certIndex), gallery);
+            });
+        });
+
+        renderCertifications();
 
         portfolioGrid.addEventListener('click', (event) => {
             const card = event.target.closest('[data-project-id]');
