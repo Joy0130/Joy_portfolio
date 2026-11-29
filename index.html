@@ -226,6 +226,17 @@
 
         .skill-card { display: flex; flex-direction: column; }
 
+        /* AI 技能卡片不能點擊：取消 card-shadow 的移入上彈效果，避免看起來可以點 */
+        .skill-card:hover {
+            transform: none;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.08);
+            border-color: rgb(var(--color-hairline));
+        }
+
+        [data-theme="dark"] .skill-card:hover {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3), 0 1px 3px rgba(0, 0, 0, 0.4);
+        }
+
         .skill-card-icon {
             display: grid;
             place-items: center;
@@ -1041,30 +1052,30 @@
                     <p class="text-ink-mute" data-i18n="skills.ownIntro">把常用的工作方法整理成可重複使用的執行規範。</p>
                 </div>
                 <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-8">
-                    <article class="skill-card bg-canvas rounded-xl card-shadow overflow-hidden group">
+                    <article class="skill-card bg-canvas rounded-xl card-shadow overflow-hidden">
                         <div class="skill-card-icon">
                             <i class="bi bi-code-slash" aria-hidden="true"></i>
                         </div>
                         <div class="p-6 flex-1">
-                            <h4 class="text-lg font-bold text-ink mb-2 group-hover:text-primary transition-colors">Easy Code</h4>
+                            <h4 class="text-lg font-bold text-ink mb-2">Easy Code</h4>
                             <p class="text-ink-mute text-sm leading-relaxed" data-i18n="skills.easyCode">優先重用現有程式碼與原生功能，以最小必要改動完成需求。</p>
                         </div>
                     </article>
-                    <article class="skill-card bg-canvas rounded-xl card-shadow overflow-hidden group">
+                    <article class="skill-card bg-canvas rounded-xl card-shadow overflow-hidden">
                         <div class="skill-card-icon">
                             <i class="bi bi-journal-text" aria-hidden="true"></i>
                         </div>
                         <div class="p-6 flex-1">
-                            <h4 class="text-lg font-bold text-ink mb-2 group-hover:text-primary transition-colors">Meeting Minutes</h4>
+                            <h4 class="text-lg font-bold text-ink mb-2">Meeting Minutes</h4>
                             <p class="text-ink-mute text-sm leading-relaxed" data-i18n="skills.meetingMinutes">將逐字稿整理為結構化會議記錄，產出 Word 文件與 Markmap 心智圖。</p>
                         </div>
                     </article>
-                    <article class="skill-card bg-canvas rounded-xl card-shadow overflow-hidden group">
+                    <article class="skill-card bg-canvas rounded-xl card-shadow overflow-hidden">
                         <div class="skill-card-icon">
                             <i class="bi bi-bar-chart" aria-hidden="true"></i>
                         </div>
                         <div class="p-6 flex-1">
-                            <h4 class="text-lg font-bold text-ink mb-2 group-hover:text-primary transition-colors">Analytics JSON Bar Chart</h4>
+                            <h4 class="text-lg font-bold text-ink mb-2">Analytics JSON Bar Chart</h4>
                             <p class="text-ink-mute text-sm leading-relaxed" data-i18n="skills.analytics">將 JSON 資料製成長條圖或堆疊長條圖，呈現多組資料差異。</p>
                         </div>
                     </article>
@@ -1089,53 +1100,53 @@
                     <p class="text-ink-mute" data-i18n="skills.supportIntro">依工作性質選用現有工具，讓每項技能有清楚的用途。</p>
                 </div>
                 <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-8">
-                    <article class="skill-card bg-canvas rounded-xl card-shadow overflow-hidden group">
+                    <article class="skill-card bg-canvas rounded-xl card-shadow overflow-hidden">
                         <div class="skill-card-icon">
                             <i class="bi bi-file-text" aria-hidden="true"></i>
                             <span class="absolute bottom-3 left-3 bg-black/60 text-white text-xs px-2.5 py-1 rounded-full backdrop-blur-sm font-medium" data-i18n="skills.writingTag">文字處理</span>
                         </div>
                         <div class="p-6 flex-1">
-                            <h4 class="text-lg font-bold text-ink mb-2 group-hover:text-primary transition-colors">humanizer</h4>
+                            <h4 class="text-lg font-bold text-ink mb-2">humanizer</h4>
                             <p class="text-ink-mute text-sm leading-relaxed" data-i18n="skills.humanizer">優化文字內容與語句結構，減少 AI 生成文字的生硬語氣及冗餘描述，使文件、報告與專業文章更自然流暢。</p>
                         </div>
                     </article>
-                    <article class="skill-card bg-canvas rounded-xl card-shadow overflow-hidden group">
+                    <article class="skill-card bg-canvas rounded-xl card-shadow overflow-hidden">
                         <div class="skill-card-icon">
                             <i class="bi bi-window" aria-hidden="true"></i>
                             <span class="absolute bottom-3 left-3 bg-black/60 text-white text-xs px-2.5 py-1 rounded-full backdrop-blur-sm font-medium" data-i18n="skills.uiTag">介面品質</span>
                         </div>
                         <div class="p-6 flex-1">
-                            <h4 class="text-lg font-bold text-ink mb-2 group-hover:text-primary transition-colors break-words">web-design-guidelines</h4>
+                            <h4 class="text-lg font-bold text-ink mb-2 break-words">web-design-guidelines</h4>
                             <p class="text-ink-mute text-sm leading-relaxed" data-i18n="skills.webGuidelines">依據網頁介面設計規範，檢查 UI/UX、無障礙設計、響應式版面及操作一致性，提升網頁介面品質。</p>
                         </div>
                     </article>
-                    <article class="skill-card bg-canvas rounded-xl card-shadow overflow-hidden group">
+                    <article class="skill-card bg-canvas rounded-xl card-shadow overflow-hidden">
                         <div class="skill-card-icon">
                             <i class="bi bi-palette" aria-hidden="true"></i>
                             <span class="absolute bottom-3 left-3 bg-black/60 text-white text-xs px-2.5 py-1 rounded-full backdrop-blur-sm font-medium" data-i18n="skills.designTag">介面設計</span>
                         </div>
                         <div class="p-6 flex-1">
-                            <h4 class="text-lg font-bold text-ink mb-2 group-hover:text-primary transition-colors">frontend-design</h4>
+                            <h4 class="text-lg font-bold text-ink mb-2">frontend-design</h4>
                             <p class="text-ink-mute text-sm leading-relaxed" data-i18n="skills.frontendDesign">協助前端介面視覺設計與實作，包含版面配置、色彩搭配、字體層級、元件設計及互動效果，避免制式化的 AI 生成介面。</p>
                         </div>
                     </article>
-                    <article class="skill-card bg-canvas rounded-xl card-shadow overflow-hidden group">
+                    <article class="skill-card bg-canvas rounded-xl card-shadow overflow-hidden">
                         <div class="skill-card-icon">
                             <i class="bi bi-diagram-3" aria-hidden="true"></i>
                             <span class="absolute bottom-3 left-3 bg-black/60 text-white text-xs px-2.5 py-1 rounded-full backdrop-blur-sm font-medium" data-i18n="skills.devTag">開發流程</span>
                         </div>
                         <div class="p-6 flex-1">
-                            <h4 class="text-lg font-bold text-ink mb-2 group-hover:text-primary transition-colors">Superpowers</h4>
+                            <h4 class="text-lg font-bold text-ink mb-2">Superpowers</h4>
                             <p class="text-ink-mute text-sm leading-relaxed" data-i18n="skills.superpowers">依任務需要選用規劃、測試、除錯、審查與完成前驗證流程。</p>
                         </div>
                     </article>
-                    <article class="skill-card bg-canvas rounded-xl card-shadow overflow-hidden group">
+                    <article class="skill-card bg-canvas rounded-xl card-shadow overflow-hidden">
                         <div class="skill-card-icon">
                             <i class="bi bi-chat-left-text" aria-hidden="true"></i>
                             <span class="absolute bottom-3 left-3 bg-black/60 text-white text-xs px-2.5 py-1 rounded-full backdrop-blur-sm font-medium" data-i18n="skills.promptTag">提示詞</span>
                         </div>
                         <div class="p-6 flex-1">
-                            <h4 class="text-lg font-bold text-ink mb-2 group-hover:text-primary transition-colors">prompt-master</h4>
+                            <h4 class="text-lg font-bold text-ink mb-2">prompt-master</h4>
                             <p class="text-ink-mute text-sm leading-relaxed" data-i18n="skills.promptMaster">把需求整理成適合特定 AI 工具的提示詞，讓指令更清楚，並讓 AI 更準確理解你要做什麼。</p>
                         </div>
                     </article>
