@@ -1360,11 +1360,15 @@
     </dialog>
 
     <script>
+        function escapeHtml(value) {
+            return String(value).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
+        }
+
         function imgFallback(el, title) {
             el.onerror = null;
             const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="250">'
                 + '<rect width="400" height="250" fill="#f8f9fa"/>'
-                + '<text x="50%" y="50%" font-family="sans-serif" font-size="16" fill="#007bff" text-anchor="middle" dy=".3em">' + title + '</text></svg>';
+                + '<text x="50%" y="50%" font-family="sans-serif" font-size="16" fill="#007bff" text-anchor="middle" dy=".3em">' + escapeHtml(title) + '</text></svg>';
             el.src = 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
         }
 
@@ -2634,22 +2638,22 @@
         }
 
         function renderCertCard(cert, index) {
-            const safeName = cert.name.replace(/'/g, '');
+            const name = escapeHtml(cert.name);
             return `
                 <article class="relative bg-canvas rounded-xl card-shadow overflow-hidden group">
                     <div class="h-48 overflow-hidden relative bg-canvas-soft flex items-center justify-center">
-                        <img src="${cert.image}" alt="${cert.name}" width="400" height="250" loading="lazy" class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105" onerror="imgFallback(this, '${safeName}')">
+                        <img src="${escapeHtml(cert.image)}" alt="${name}" width="400" height="250" loading="lazy" class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105" onerror="imgFallback(this, this.alt)">
                         <div class="absolute inset-0 bg-primary opacity-0 group-hover:opacity-5 transition-opacity"></div>
                         <div class="absolute bottom-3 left-3 flex flex-wrap gap-2 z-10">
-                            <span class="bg-black/60 text-white text-xs px-2.5 py-1 rounded-full backdrop-blur-sm font-medium">${cert.issuer}</span>
+                            <span class="bg-black/60 text-white text-xs px-2.5 py-1 rounded-full backdrop-blur-sm font-medium">${escapeHtml(cert.issuer)}</span>
                         </div>
                     </div>
                     <hr class="border-t border-hairline">
                     <div class="p-6">
-                        <h4 id="cert-title-${cert.id}" class="text-lg font-bold mb-2 text-ink group-hover:text-primary transition-colors">${cert.name}</h4>
+                        <h4 id="cert-title-${cert.id}" class="text-lg font-bold mb-2 text-ink group-hover:text-primary transition-colors">${name}</h4>
                         <div class="flex items-center justify-between gap-3">
-                            <p class="text-ink-mute text-xs font-light">${cert.date}</p>
-                            ${cert.verifyUrl ? `<a href="${cert.verifyUrl}" target="_blank" rel="noopener" class="cert-verify-link relative z-30 text-primary text-xs font-semibold hover:underline">驗證 →</a>` : ''}
+                            <p class="text-ink-mute text-xs font-light">${escapeHtml(cert.date)}</p>
+                            ${cert.verifyUrl ? `<a href="${escapeHtml(cert.verifyUrl)}" target="_blank" rel="noopener" class="cert-verify-link relative z-30 text-primary text-xs font-semibold hover:underline">驗證 →</a>` : ''}
                         </div>
                     </div>
                     <button type="button" class="project-card-button absolute inset-0 z-20 w-full h-full rounded-xl" data-cert-type="${cert.type}" data-cert-index="${index}" aria-labelledby="cert-title-${cert.id}"></button>
@@ -2675,11 +2679,9 @@
             grid.addEventListener('click', (event) => {
                 const button = event.target.closest('[data-cert-index]');
                 if (!button) return;
-                // 用卡片上實際顯示的圖片（壞圖時是佔位圖），避免 lightbox 出現破圖
-                const gallery = [...grid.querySelectorAll('article')].map(article => {
-                    const img = article.querySelector('img');
-                    return { src: img.currentSrc || img.src, caption: img.alt };
-                });
+                const gallery = certifications
+                    .filter(cert => cert.type === button.dataset.certType)
+                    .map(cert => ({ src: cert.image, caption: cert.name }));
                 openLightbox(Number(button.dataset.certIndex), gallery);
             });
         });
@@ -2696,7 +2698,7 @@
             const licenses = certifications.filter(cert => cert.type === 'license');
             heroCerts.classList.toggle('hidden', licenses.length === 0);
             const tags = licenses.filter(cert => cert.featured)
-                .map(cert => `<span class="hero-cert-tag tech-tag">${cert.name}</span>`).join('');
+                .map(cert => `<span class="hero-cert-tag tech-tag">${escapeHtml(cert.name)}</span>`).join('');
             heroCerts.innerHTML = tags + '<a href="#certifications" class="text-primary font-semibold hover:underline text-sm">查看證照 →</a>';
         }
 
@@ -2872,6 +2874,7 @@
         function showLightboxImage(idx) {
             const item = currentGallery[idx];
             lightboxVideo.style.display = 'none';
+            lightboxImg.onerror = () => imgFallback(lightboxImg, item.caption || '');
             lightboxImg.src = item.src;
             lightboxImg.alt = item.caption || '';
             lightboxImg.style.display = 'block';
