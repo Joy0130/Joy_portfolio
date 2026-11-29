@@ -2755,7 +2755,7 @@
             heroCerts.classList.toggle('hidden', licenses.length === 0);
             const tags = licenses.filter(cert => cert.featured)
                 .map(cert => `<span class="hero-cert-tag tech-tag">${escapeHtml(cert.name)}</span>`).join('');
-            heroCerts.innerHTML = tags + '<a href="#certifications" class="text-primary font-semibold hover:underline text-sm">查看證照 →</a>';
+            heroCerts.innerHTML = tags + '<a href="#certifications" class="text-primary font-semibold hover:underline text-sm">看更多<i class="bi bi-chevron-double-right"></i></a>';
         }
 
         renderCertifications();
