@@ -226,6 +226,35 @@
 
         .skill-card { display: flex; flex-direction: column; }
 
+        /* 「看更多」連結：滑鼠移入時文字和 icon 一起往右凸出，icon 再多推一點 */
+        .hero-more-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            transition: transform 0.2s ease;
+        }
+
+        .hero-more-link i {
+            display: inline-block;
+            transition: transform 0.2s ease;
+        }
+
+        .hero-more-link:hover,
+        .hero-more-link:focus-visible {
+            transform: translateX(4px);
+        }
+
+        .hero-more-link:hover i,
+        .hero-more-link:focus-visible i {
+            transform: translateX(3px);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .hero-more-link, .hero-more-link i { transition: none; }
+            .hero-more-link:hover, .hero-more-link:focus-visible,
+            .hero-more-link:hover i, .hero-more-link:focus-visible i { transform: none; }
+        }
+
         .back-to-top {
             position: fixed;
             right: 1.5rem;
@@ -2755,7 +2784,7 @@
             heroCerts.classList.toggle('hidden', licenses.length === 0);
             const tags = licenses.filter(cert => cert.featured)
                 .map(cert => `<span class="hero-cert-tag tech-tag">${escapeHtml(cert.name)}</span>`).join('');
-            heroCerts.innerHTML = tags + '<a href="#certifications" class="text-primary font-semibold hover:underline text-sm">看更多<i class="bi bi-chevron-double-right"></i></a>';
+            heroCerts.innerHTML = tags + '<a href="#certifications" class="hero-more-link text-primary font-semibold hover:underline text-sm">看更多<i class="bi bi-chevron-double-right" aria-hidden="true"></i></a>';
         }
 
         renderCertifications();
