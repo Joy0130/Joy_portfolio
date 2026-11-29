@@ -1222,11 +1222,17 @@
             <div class="mb-16">
                 <h3 class="text-2xl font-bold text-ink mb-8">專業證照 (<span id="license-count"></span>)</h3>
                 <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-8" id="license-grid"></div>
+                <div class="text-center mt-8">
+                    <button type="button" id="license-more-btn" class="cert-more-btn pill-button bg-canvas text-ink-mute hover:text-primary border border-hairline shadow-sm" data-cert-type="license" hidden>顯示更多</button>
+                </div>
             </div>
 
             <div>
                 <h3 class="text-2xl font-bold text-ink mb-8">課程證書</h3>
                 <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-8" id="course-grid"></div>
+                <div class="text-center mt-8">
+                    <button type="button" id="course-more-btn" class="cert-more-btn pill-button bg-canvas text-ink-mute hover:text-primary border border-hairline shadow-sm" data-cert-type="course" hidden>顯示更多</button>
+                </div>
             </div>
         </div>
     </section>
@@ -2645,10 +2651,15 @@
             `;
         }
 
+        const CERT_PREVIEW = 6;
+
         function renderCertifications() {
             ['license', 'course'].forEach(type => {
                 const list = certifications.filter(cert => cert.type === type);
-                document.getElementById(`${type}-grid`).innerHTML = list.map(renderCertCard).join('');
+                const grid = document.getElementById(`${type}-grid`);
+                grid.innerHTML = list.map(renderCertCard).join('');
+                [...grid.children].slice(CERT_PREVIEW).forEach(card => card.classList.add('hidden'));
+                document.getElementById(`${type}-more-btn`).hidden = list.length <= CERT_PREVIEW;
             });
             document.getElementById('license-count').textContent = certifications.filter(cert => cert.type === 'license').length;
         }
@@ -2664,6 +2675,13 @@
                     return { src: img.currentSrc || img.src, caption: img.alt };
                 });
                 openLightbox(Number(button.dataset.certIndex), gallery);
+            });
+        });
+
+        document.querySelectorAll('.cert-more-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                document.querySelectorAll(`#${button.dataset.certType}-grid > article.hidden`).forEach(card => card.classList.remove('hidden'));
+                button.hidden = true;
             });
         });
 
