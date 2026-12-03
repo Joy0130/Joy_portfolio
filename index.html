@@ -1638,13 +1638,13 @@
                 title: '營建預算標單成本分析問答系統',
                 description: '讓使用者用中文查詢營建預算標單的 AI 問答系統。',
                 longDescription: '用 LangChain 實作工具呼叫 Agent，可以查詢工項的成本項目、推薦新標單項目的成本編碼、拆解工項。系統用 Corrective RAG 為檢索結果評分，查不到相關資料時改寫查詢再查；再用 Self-RAG 檢查答案是否有根據，降低模型編造答案的機會。模型在本機用 Ollama 執行，向量資料庫使用 Milvus，介面用 Gradio，回答以串流即時顯示。',
-                reason: '個人專案實作，練習如何運用LangChain Agent、RAG、Milvus、Gradio。',
+                reason: '編列新標單時，常要回頭查過去專案的工項、成本項目與成本編碼。這些資料分散在內部系統中，名稱寫法也不一致，用關鍵字很難找齊。這個網頁讓使用者用中文提問，由 LLM Agent 自己選擇工具，查詢工項與成本資料、推薦成本編碼，並拆解工項底下的成本項目，為了讓答案有根據，系統加入兩道檢查：Corrective RAG 會先評分檢索結果，全部不相關時改寫查詢再查；Self-RAG 會在答案產生後檢查是否有根據，不通過就重新產生，工項拆解查詢的結果由程式直接從原始資料組成，不經 LLM 改寫，所以內容和原始資料一致，回應也快。每筆答案都附上資料來源，系統以 Python、LangChain、Milvus（Docker）和 Gradio 開發，使用 bge-large-zh-v1.5 產生中文向量，模型透過 Ollama 在本機執行，資料不會傳到外部服務。',
                 problem: '個人專案實作',
                 results: [
                     '介面使用 Gradio，採用串流式對話，可以即時看到 Agent 的思考過程、工具執行進度和答案。',
                     '提問後 Agent 會自己決定要調用哪個工具查資料，再根據查到的資料回答。',
-                    '可以回答三種問題：1.工項與成本查詢：某個工項包含哪些成本項目 2.成本編碼推薦：新標單項目應該對應哪個成本編碼。 3.工項拆解：某個工項底下可以拆成哪些項目。',
-                    '為了讓答案有資料根據，系統加上兩道檢查：1.Corrective RAG：檢索結果由 LLM 逐筆評分，沒有相關文件時改寫查詢再查，最多重查 2 次。2.Self-RAG：答案產生後檢查是否都有根據、是否回答到問題，不合格就重新產生一次。與預算無關而直接婉拒的問題（沒有呼叫工具）不做自我檢查。',
+                    '可以回答三種問題：<br>1.工項與成本查詢：某個工項包含哪些成本項目<br>2.成本編碼推薦：新標單項目應該對應哪個成本編碼。<br>3.工項拆解：某個工項底下可以拆成哪些項目。',
+                    '為了讓答案有資料根據，系統加上兩道檢查：<br>1.Corrective RAG：檢索結果由 LLM 逐筆評分，沒有相關文件時改寫查詢再查，最多重查 2 次。<br>2.Self-RAG：答案產生後檢查是否都有根據、是否回答到問題，不合格就重新產生一次，與預算無關而直接婉拒的問題（沒有呼叫工具）不做自我檢查。',
                     '向量資料庫及模型：模型在本機用 Ollama 執行，向量資料庫使用 Milvus，Embedding 模型是 `BAAI/bge-large-zh-v1.5`。'
                 ],
                 image: './assets/images/BOM0.png',
@@ -1692,60 +1692,55 @@
                 
             },
             {
-                id: '',
-                title: '營建預算標單成本分析問答系統',
-                description: '讓使用者用中文查詢營建預算標單的 AI 問答系統。',
-                longDescription: '用 LangChain 實作工具呼叫 Agent，可以查詢工項的成本項目、推薦新標單項目的成本編碼、拆解工項。系統用 Corrective RAG 為檢索結果評分，查不到相關資料時改寫查詢再查；再用 Self-RAG 檢查答案是否有根據，降低模型編造答案的機會。模型在本機用 Ollama 執行，向量資料庫使用 Milvus，介面用 Gradio，回答以串流即時顯示。',
-                reason: '個人專案實作，練習如何運用LangChain Agent、RAG、Milvus、Gradio。',
+                id: 'budget_code_recommand',
+                title: '成本編碼推薦系統',
+                description: '輸入成本名稱，即可從歷史預算明細找出語意最接近的成本代碼，預設顯示前 10 名。網頁分別使用 NumPy 和 Milvus Lite，方便用同一組條件比較推薦結果與查詢耗時。',
+                longDescription: '輸入成本名稱（也可以加填單位、資源類別、階層路徑），從歷史預算資料找出最接近的成本代碼並排名，再告訴你能不能直接採用，還是要人工確認。網頁分別使用 NumPy 和 Milvus Lite，方便用同一組條件比較推薦結果與查詢耗時。',
+                reason: '個人專案實作，練習如何運用NumPy、Milvus Lite。',
                 problem: '個人專案實作',
                 results: [
-                    '介面使用 Gradio，採用串流式對話，可以即時看到 Agent 的思考過程、工具執行進度和答案。',
-                    '提問後 Agent 會自己決定要調用哪個工具查資料，再根據查到的資料回答。',
-                    '可以回答三種問題：1.工項與成本查詢：某個工項包含哪些成本項目 2.成本編碼推薦：新標單項目應該對應哪個成本編碼。 3.工項拆解：某個工項底下可以拆成哪些項目。',
-                    '為了讓答案有資料根據，系統加上兩道檢查：1.Corrective RAG：檢索結果由 LLM 逐筆評分，沒有相關文件時改寫查詢再查，最多重查 2 次。2.Self-RAG：答案產生後檢查是否都有根據、是否回答到問題，不合格就重新產生一次。與預算無關而直接婉拒的問題（沒有呼叫工具）不做自我檢查。',
-                    '向量資料庫及模型：模型在本機用 Ollama 執行，向量資料庫使用 Milvus，Embedding 模型是 `BAAI/bge-large-zh-v1.5`。'
+                    '同時提供 NumPy 與 Milvus Lite 兩種查詢引擎，同一組條件可以直接切換比較；NumPy 檢索加排序耗時中位數約 1.04 ms，Milvus Lite 約 17.83 ms',
+                    '在同一個網頁並列 NumPy 與 Milvus Lite原因：<br>1. NumPy 是把全部向量放在記憶體裡，逐筆計算相似度。資料量小的時候簡單又快，但資料越多，記憶體用量和查詢時間都會跟著增加。<br>2. Milvus Lite 是把向量放在磁碟裡，查詢時只讀取需要的部分。資料量大時比較省記憶體，但查詢時間會比 NumPy 慢。',
+                    '依第一名的分數，以及第一、二名的分差，自動判定結果可以直接採用，還是需要人工確認，減少人工逐筆比對',
+                    '填寫單位、資源類別、階層路徑可以加分，讓條件相符的代碼排得更前面',
+                    '把三個專案的巢狀 JSON 預算資料攤平成 JSONL，再建立語意向量索引，資料更新後可以重新建立',
+                    '語意模型 BAAI/bge-small-zh-v1.5 以離線模式從本機快取載入；Milvus 會核對 SHA-256(雜湊值)，確認和 NumPy 用的是同一版資料與向量',
+                    
                 ],
-                image: './assets/images/BOM0.png',
+                image: './assets/images/code.png',
                 galleryImages: [
-                    { src: "./assets/images/BOM0.png", caption: "可以選擇模型、類別篩選、專案篩選和專案設定，右側可以進行對話問答，下方有問題範例提供參考。" },
-                    { src: "./assets/images/BOM.png", caption: "Agent 會依問題自行選擇工具查詢資料，根據查到的內容作答，並即時顯示思考過程。" },
-                    { src: "./assets/images/BOM1.png", caption: "成本編碼推薦：系統會依照使用者選擇的類別和專案篩選資料，推薦最相關的成本編碼。" },
-                    { src: "./assets/images/BOM2.png", caption: "回答的最後Agent 會進行自我檢查，查看答案是否有根據。" },
-                    { src: "./assets/images/BOM3.png", caption: "新標單項目對應編碼：系統會根據使用者提供的資訊，參照系統內部的資料推薦最適合的成本編碼。" },
-                    { src: "./assets/images/BOM4.png", caption: "工項拆解：輸入工項名稱找出所有符合的大項目，列出底下可拆的成本項目並限制輸出格式，結果由程式組好格式直接當作答案，不經 LLM 改寫。" }
+                    { src: "./assets/images/code.png", caption: "可以切換使用NumPy或Milvus Lite互相對比結果，在上方輸入成本名稱(必填)和相關選填的條件，填越多查詢的結果越精準。" },
+                    { src: "./assets/images/code1.png", caption: "查詢後下方會出現結果，同一筆查詢，NumPy 與 Milvus Lite 推薦的代碼、分數和排名完全一致。" },
+                 
                 ],
                 demoVideo: '',
-                categories: ['AI','RAG'],
-                technologies: ['LangChain','Ollama','Milvus','Hugging Face','Python','Gradio','Docker'],
+                categories: ['AI'],
+                technologies: ['BAAI/bge-small-zh-v1.5', 'sentence-transformers', 'Python', 'NumPy', 'Milvus Lite', 'Flask'],
                 techStack: [
-                    { category: '程式語言', items: [
-                        { name: 'Python', desc: '整個系統主要的程式語言。' },
-                    ]},
-                    { category: 'AI 框架', items: [
-                        { name: 'LangChain', desc: '串接 AI 模型和工具的框架，讓 Agent 能自己決定要用哪個工具查資料。' },
-                        { name: 'Pydantic', desc: '規定 AI 回傳資料的格式，例如評分結果一定要有「相關」或「不相關」。' },
-                    ]},
-                    { category: '模型', items: [
-                        { name: 'Ollama：qwen3.5 等本地模型', desc: '負責理解問題和產生答案的 AI 語言模型，網頁上可以隨時切換。模型在自己的電腦上執行，預算資料不會傳到外面。' },
-                        { name: 'BAAI/bge-large-zh-v1.5', desc: '把中文文字轉成向量（一串數字），讓電腦能比較兩段文字的意思是否相近。' },
-                    ]},
-                    { category: '資料檢索', items: [
-                        { name: 'Milvus', desc: '向量資料庫，存放所有工項和成本項目。就算用詞不同，只要意思接近也找得到。' },
-                    ]},
-                    { category: 'RAG 技術', items: [
-                        { name: 'Agentic RAG', desc: 'AI 會依問題自己選擇工具，例如語意搜尋、用編碼精確查詢、推薦成本編碼、拆解工項。' },
-                        { name: 'Corrective RAG', desc: 'AI 會逐筆檢查找到的資料是否相關，找不到就換個說法再查，最多重查 2 次。' },
-                        { name: 'Self-RAG', desc: '答案產生後，AI 會再檢查一次答案是否都有根據、有沒有回答到問題，不合格就重寫。' },
-                        { name: '提示詞工程', desc: '給 AI 明確的規則，例如只能根據查到的資料回答、一律使用繁體中文。' },
-                    ]},
-                    { category: '介面', items: [
-                        { name: 'Gradio', desc: '用 Python 快速做出網頁介面，使用串流式對話技術，思考過程、工具執行進度和答案都會即時顯示。' },
-                    ]},
-                    { category: 'Python 套件', items: [
-                        { name: 'OpenCC', desc: '把模型輸出的簡體字轉成繁體，但保留原始資料裡的用字，名稱才會和資料一致。' },
-                        { name: 'requests', desc: '向本地 Ollama 查詢已下載的模型，以及模型支援哪些功能。' },
-                    ]},
-                ],
+                        { category: '程式語言', items: [
+                            { name: 'Python', desc: '整個系統主要的程式語言，從資料轉換、建立索引到網頁都用 Python 撰寫。' },
+                        ]},
+                        { category: '模型', items: [
+                            { name: 'BAAI/bge-small-zh-v1.5', desc: '由BAAI推出的中文語意向量模型。它會把每個成本名稱轉成 512 個數字組成的向量，意思越接近的名稱，向量也越接近，就算輸入的名稱不同，還是能找到彼此。<br>選 small 版是因為模型小、用一般 CPU 就跑得動，查詢反應快，模型只從本機快取載入，並關閉連網下載，預算資料不會傳到外面。' },
+                            { name: 'sentence-transformers', desc: '用來載入上面的模型，並把文字轉成語意向量（Embeddings）的 Python 套件。建立索引時會分批處理大量成本名稱，並顯示進度。轉換時會把向量長度統一為 1（正規化），這樣兩個向量直接相乘的結果就是餘弦相似度（-1～1，越大代表意思越接近），NumPy 和 Milvus 共用同一批向量，所以兩邊的分數一致。' },
+                        ]},
+                        { category: '資料檢索', items: [
+                            { name: 'NumPy', desc: '把所有向量放在記憶體裡，逐筆計算相似度，找出意思最接近的成本項目。資料量不大時又快又簡單。' },
+                            { name: 'Milvus Lite', desc: '本機向量資料庫，資料存在一個檔案裡，不用另外架伺服器。用逐筆比對的方式（FLAT 索引、餘弦相似度）查詢，和 NumPy 對照準確度與速度。' },
+                        ]},
+                        { category: '推薦邏輯', items: [
+                            { name: '語意相似度搜尋', desc: '就算用詞不同，只要意思接近也找得到。先取相似度最高的 200 筆當候選。' },
+                            { name: '條件加分', desc: '單位、資源類別、階層路徑符合的話各加 0.1 分，讓條件相符的代碼排得更前面。' },
+                            { name: '自動判定', desc: '第一名分數夠高、而且明顯領先第二名時，判定為「自動推薦」；不然就提醒要人工確認。' },
+                        ]},
+                        { category: '資料處理', items: [
+                            { name: 'JSON → JSONL 攤平', desc: '把每個專案的巢狀預算資料拆成一行一筆成本明細，並帶上所屬工項的資訊，方便建立索引和搜尋。' },
+                            { name: 'SHA-256 資料指紋', desc: '核對 Milvus 和 NumPy 用的是不是同一版資料，避免用舊資料比較。' },
+                        ]},
+                        { category: '介面', items: [
+                            { name: 'Flask', desc: '輕量的 Python 網頁框架，提供 NumPy 和 Milvus 兩個查詢頁。查詢條件存在網址裡，切換引擎時條件不會不見。' },
+                        ]},
+                    ],
                 github: '此專案有公司資料，無法公開程式碼。'
                 
             },
