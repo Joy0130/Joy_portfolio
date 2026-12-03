@@ -1050,7 +1050,7 @@
                         data-i18n="filters.all">全部專案</button>
                     <button
                         class="pill-button bg-canvas text-ink-mute hover:text-primary border border-hairline shadow-sm"
-                        data-filter="AI" title="與AI模型串接或是AI相關的應用" data-i18n="filters.ai">AI應用</button>
+                        data-filter="AI" title="與AI模型串接、Agentic RAG、MCP等AI相關應用" data-i18n="filters.ai">AI應用</button>
                     <button
                         class="pill-button bg-canvas text-ink-mute hover:text-primary border border-hairline shadow-sm"
                         data-filter="Bot" title="串接Line Bot或是相關的應用" data-i18n="filters.bot">LINE Bot</button>
@@ -1631,6 +1631,122 @@
                     ]},
                 ],
                 github: '此為公司專案，無法公開程式碼。'
+                
+            },
+            {
+                id: 'BOM Agentic RAG',
+                title: '營建預算標單成本分析問答系統',
+                description: '讓使用者用中文查詢營建預算標單的 AI 問答系統。',
+                longDescription: '用 LangChain 實作工具呼叫 Agent，可以查詢工項的成本項目、推薦新標單項目的成本編碼、拆解工項。系統用 Corrective RAG 為檢索結果評分，查不到相關資料時改寫查詢再查；再用 Self-RAG 檢查答案是否有根據，降低模型編造答案的機會。模型在本機用 Ollama 執行，向量資料庫使用 Milvus，介面用 Gradio，回答以串流即時顯示。',
+                reason: '個人專案實作，練習如何運用LangChain Agent、RAG、Milvus、Gradio。',
+                problem: '個人專案實作',
+                results: [
+                    '介面使用 Gradio，採用串流式對話，可以即時看到 Agent 的思考過程、工具執行進度和答案。',
+                    '提問後 Agent 會自己決定要調用哪個工具查資料，再根據查到的資料回答。',
+                    '可以回答三種問題：1.工項與成本查詢：某個工項包含哪些成本項目 2.成本編碼推薦：新標單項目應該對應哪個成本編碼。 3.工項拆解：某個工項底下可以拆成哪些項目。',
+                    '為了讓答案有資料根據，系統加上兩道檢查：1.Corrective RAG：檢索結果由 LLM 逐筆評分，沒有相關文件時改寫查詢再查，最多重查 2 次。2.Self-RAG：答案產生後檢查是否都有根據、是否回答到問題，不合格就重新產生一次。與預算無關而直接婉拒的問題（沒有呼叫工具）不做自我檢查。',
+                    '向量資料庫及模型：模型在本機用 Ollama 執行，向量資料庫使用 Milvus，Embedding 模型是 `BAAI/bge-large-zh-v1.5`。'
+                ],
+                image: './assets/images/BOM0.png',
+                galleryImages: [
+                    { src: "./assets/images/BOM0.png", caption: "可以選擇模型、類別篩選、專案篩選和專案設定，右側可以進行對話問答，下方有問題範例提供參考。" },
+                    { src: "./assets/images/BOM.png", caption: "Agent 會依問題自行選擇工具查詢資料，根據查到的內容作答，並即時顯示思考過程。" },
+                    { src: "./assets/images/BOM1.png", caption: "成本編碼推薦：系統會依照使用者選擇的類別和專案篩選資料，推薦最相關的成本編碼。" },
+                    { src: "./assets/images/BOM2.png", caption: "回答的最後Agent 會進行自我檢查，查看答案是否有根據。" },
+                    { src: "./assets/images/BOM3.png", caption: "新標單項目對應編碼：系統會根據使用者提供的資訊，參照系統內部的資料推薦最適合的成本編碼。" },
+                    { src: "./assets/images/BOM4.png", caption: "工項拆解：輸入工項名稱找出所有符合的大項目，列出底下可拆的成本項目並限制輸出格式，結果由程式組好格式直接當作答案，不經 LLM 改寫。" }
+                ],
+                demoVideo: '',
+                categories: ['AI','RAG'],
+                technologies: ['LangChain','Ollama','Milvus','Hugging Face','Python','Gradio','Docker'],
+                techStack: [
+                    { category: '程式語言', items: [
+                        { name: 'Python', desc: '整個系統主要的程式語言。' },
+                    ]},
+                    { category: 'AI 框架', items: [
+                        { name: 'LangChain', desc: '串接 AI 模型和工具的框架，讓 Agent 能自己決定要用哪個工具查資料。' },
+                        { name: 'Pydantic', desc: '規定 AI 回傳資料的格式，例如評分結果一定要有「相關」或「不相關」。' },
+                    ]},
+                    { category: '模型', items: [
+                        { name: 'Ollama：qwen3.5 等本地模型', desc: '負責理解問題和產生答案的 AI 語言模型，網頁上可以隨時切換。模型在自己的電腦上執行，預算資料不會傳到外面。' },
+                        { name: 'BAAI/bge-large-zh-v1.5', desc: '把中文文字轉成向量（一串數字），讓電腦能比較兩段文字的意思是否相近。' },
+                    ]},
+                    { category: '資料檢索', items: [
+                        { name: 'Milvus', desc: '向量資料庫，存放所有工項和成本項目。就算用詞不同，只要意思接近也找得到。' },
+                    ]},
+                    { category: 'RAG 技術', items: [
+                        { name: 'Agentic RAG', desc: 'AI 會依問題自己選擇工具，例如語意搜尋、用編碼精確查詢、推薦成本編碼、拆解工項。' },
+                        { name: 'Corrective RAG', desc: 'AI 會逐筆檢查找到的資料是否相關，找不到就換個說法再查，最多重查 2 次。' },
+                        { name: 'Self-RAG', desc: '答案產生後，AI 會再檢查一次答案是否都有根據、有沒有回答到問題，不合格就重寫。' },
+                        { name: '提示詞工程', desc: '給 AI 明確的規則，例如只能根據查到的資料回答、一律使用繁體中文。' },
+                    ]},
+                    { category: '介面', items: [
+                        { name: 'Gradio', desc: '用 Python 快速做出網頁介面，使用串流式對話技術，思考過程、工具執行進度和答案都會即時顯示。' },
+                    ]},
+                    { category: 'Python 套件', items: [
+                        { name: 'OpenCC', desc: '把模型輸出的簡體字轉成繁體，但保留原始資料裡的用字，名稱才會和資料一致。' },
+                        { name: 'requests', desc: '向本地 Ollama 查詢已下載的模型，以及模型支援哪些功能。' },
+                    ]},
+                ],
+                github: '此專案有公司資料，無法公開程式碼。'
+                
+            },
+            {
+                id: '',
+                title: '營建預算標單成本分析問答系統',
+                description: '讓使用者用中文查詢營建預算標單的 AI 問答系統。',
+                longDescription: '用 LangChain 實作工具呼叫 Agent，可以查詢工項的成本項目、推薦新標單項目的成本編碼、拆解工項。系統用 Corrective RAG 為檢索結果評分，查不到相關資料時改寫查詢再查；再用 Self-RAG 檢查答案是否有根據，降低模型編造答案的機會。模型在本機用 Ollama 執行，向量資料庫使用 Milvus，介面用 Gradio，回答以串流即時顯示。',
+                reason: '個人專案實作，練習如何運用LangChain Agent、RAG、Milvus、Gradio。',
+                problem: '個人專案實作',
+                results: [
+                    '介面使用 Gradio，採用串流式對話，可以即時看到 Agent 的思考過程、工具執行進度和答案。',
+                    '提問後 Agent 會自己決定要調用哪個工具查資料，再根據查到的資料回答。',
+                    '可以回答三種問題：1.工項與成本查詢：某個工項包含哪些成本項目 2.成本編碼推薦：新標單項目應該對應哪個成本編碼。 3.工項拆解：某個工項底下可以拆成哪些項目。',
+                    '為了讓答案有資料根據，系統加上兩道檢查：1.Corrective RAG：檢索結果由 LLM 逐筆評分，沒有相關文件時改寫查詢再查，最多重查 2 次。2.Self-RAG：答案產生後檢查是否都有根據、是否回答到問題，不合格就重新產生一次。與預算無關而直接婉拒的問題（沒有呼叫工具）不做自我檢查。',
+                    '向量資料庫及模型：模型在本機用 Ollama 執行，向量資料庫使用 Milvus，Embedding 模型是 `BAAI/bge-large-zh-v1.5`。'
+                ],
+                image: './assets/images/BOM0.png',
+                galleryImages: [
+                    { src: "./assets/images/BOM0.png", caption: "可以選擇模型、類別篩選、專案篩選和專案設定，右側可以進行對話問答，下方有問題範例提供參考。" },
+                    { src: "./assets/images/BOM.png", caption: "Agent 會依問題自行選擇工具查詢資料，根據查到的內容作答，並即時顯示思考過程。" },
+                    { src: "./assets/images/BOM1.png", caption: "成本編碼推薦：系統會依照使用者選擇的類別和專案篩選資料，推薦最相關的成本編碼。" },
+                    { src: "./assets/images/BOM2.png", caption: "回答的最後Agent 會進行自我檢查，查看答案是否有根據。" },
+                    { src: "./assets/images/BOM3.png", caption: "新標單項目對應編碼：系統會根據使用者提供的資訊，參照系統內部的資料推薦最適合的成本編碼。" },
+                    { src: "./assets/images/BOM4.png", caption: "工項拆解：輸入工項名稱找出所有符合的大項目，列出底下可拆的成本項目並限制輸出格式，結果由程式組好格式直接當作答案，不經 LLM 改寫。" }
+                ],
+                demoVideo: '',
+                categories: ['AI','RAG'],
+                technologies: ['LangChain','Ollama','Milvus','Hugging Face','Python','Gradio','Docker'],
+                techStack: [
+                    { category: '程式語言', items: [
+                        { name: 'Python', desc: '整個系統主要的程式語言。' },
+                    ]},
+                    { category: 'AI 框架', items: [
+                        { name: 'LangChain', desc: '串接 AI 模型和工具的框架，讓 Agent 能自己決定要用哪個工具查資料。' },
+                        { name: 'Pydantic', desc: '規定 AI 回傳資料的格式，例如評分結果一定要有「相關」或「不相關」。' },
+                    ]},
+                    { category: '模型', items: [
+                        { name: 'Ollama：qwen3.5 等本地模型', desc: '負責理解問題和產生答案的 AI 語言模型，網頁上可以隨時切換。模型在自己的電腦上執行，預算資料不會傳到外面。' },
+                        { name: 'BAAI/bge-large-zh-v1.5', desc: '把中文文字轉成向量（一串數字），讓電腦能比較兩段文字的意思是否相近。' },
+                    ]},
+                    { category: '資料檢索', items: [
+                        { name: 'Milvus', desc: '向量資料庫，存放所有工項和成本項目。就算用詞不同，只要意思接近也找得到。' },
+                    ]},
+                    { category: 'RAG 技術', items: [
+                        { name: 'Agentic RAG', desc: 'AI 會依問題自己選擇工具，例如語意搜尋、用編碼精確查詢、推薦成本編碼、拆解工項。' },
+                        { name: 'Corrective RAG', desc: 'AI 會逐筆檢查找到的資料是否相關，找不到就換個說法再查，最多重查 2 次。' },
+                        { name: 'Self-RAG', desc: '答案產生後，AI 會再檢查一次答案是否都有根據、有沒有回答到問題，不合格就重寫。' },
+                        { name: '提示詞工程', desc: '給 AI 明確的規則，例如只能根據查到的資料回答、一律使用繁體中文。' },
+                    ]},
+                    { category: '介面', items: [
+                        { name: 'Gradio', desc: '用 Python 快速做出網頁介面，使用串流式對話技術，思考過程、工具執行進度和答案都會即時顯示。' },
+                    ]},
+                    { category: 'Python 套件', items: [
+                        { name: 'OpenCC', desc: '把模型輸出的簡體字轉成繁體，但保留原始資料裡的用字，名稱才會和資料一致。' },
+                        { name: 'requests', desc: '向本地 Ollama 查詢已下載的模型，以及模型支援哪些功能。' },
+                    ]},
+                ],
+                github: '此專案有公司資料，無法公開程式碼。'
                 
             },
             {
