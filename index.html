@@ -1800,7 +1800,7 @@
             },
             {
                 id: 'argo-cd-notifications',
-                title: 'Argo-CD-Notifications',
+                title: 'ArgoCD異常Teams通知',
                 description: 'Argo CD Notifications 串接 Microsoft Teams 通知系統。',
                 longDescription: '這是一個 DevOps 工具專案，將 Argo CD 的部署狀態即時推送到 Teams 頻道中，並自動透過AI分析部署內容是否有異常，讓開發者可以快速知道部署狀態以及是否有異常。',
                 reason: '開發團隊需開啟Argo CD 才可以即時掌握 Kubernetes 的部署成功或失敗狀態。',
@@ -1828,7 +1828,7 @@
             },
             {
                 id: 'argocd-backup',
-                title: 'ArgoCD_backup',
+                title: 'ArgoCD 自動備份',
                 description: '透過 GitHub Actions 自動備份 ArgoCD 關鍵資源與 RBAC 設定。',
                 longDescription: '透過Github Actions中的Runners功能，自建Linux Runner連接Kubernetes 叢集，每日定時將ArgoCD的Application、AppProject、RBAC、通知設定等資源自動備份，如有變更則 commit&Push 回GitHub保存，機敏Secret則僅保留於Kubernetes環境中。',
                 reason: 'ArgoCD 叢集設定一旦誤刪或損毀，缺乏版本化備份難以還原。',
