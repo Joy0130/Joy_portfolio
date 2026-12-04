@@ -1641,11 +1641,11 @@
                 reason: '編列新標單時，常要回頭查過去專案的工項、成本項目與成本編碼。這些資料分散在內部系統中，名稱寫法也不一致，用關鍵字很難找齊。這個網頁讓使用者用中文提問，由 LLM Agent 自己選擇工具，查詢工項與成本資料、推薦成本編碼，並拆解工項底下的成本項目，為了讓答案有根據，系統加入兩道檢查：Corrective RAG 會先評分檢索結果，全部不相關時改寫查詢再查；Self-RAG 會在答案產生後檢查是否有根據，不通過就重新產生，工項拆解查詢的結果由程式直接從原始資料組成，不經 LLM 改寫，所以內容和原始資料一致，回應也快。每筆答案都附上資料來源，系統以 Python、LangChain、Milvus（Docker）和 Gradio 開發，使用 bge-large-zh-v1.5 產生中文向量，模型透過 Ollama 在本機執行，資料不會傳到外部服務。',
                 problem: '上課後個人專案實作',
                 results: [
-                    '介面使用 Gradio，採用串流式對話，可以即時看到 Agent 的思考過程、工具執行進度和答案。',
-                    '提問後 Agent 會自己決定要調用哪個工具查資料，再根據查到的資料回答。',
-                    '可以回答三種問題：<br>1.工項與成本查詢：某個工項包含哪些成本項目<br>2.成本編碼推薦：新標單項目應該對應哪個成本編碼。<br>3.工項拆解：某個工項底下可以拆成哪些項目。',
-                    '為了讓答案有資料根據，系統加上兩道檢查：<br>1.Corrective RAG：檢索結果由 LLM 逐筆評分，沒有相關文件時改寫查詢再查，最多重查 2 次。<br>2.Self-RAG：答案產生後檢查是否都有根據、是否回答到問題，不合格就重新產生一次，與預算無關而直接婉拒的問題（沒有呼叫工具）不做自我檢查。',
-                    '向量資料庫及模型：模型在本機用 Ollama 執行，向量資料庫使用 Milvus，Embedding 模型是 `BAAI/bge-large-zh-v1.5`。'
+                    'Agent 自己選工具回答三種問題：工項與成本查詢、成本編碼推薦、工項拆解；Gradio 串流即時顯示思考過程、工具進度和答案。',
+                    '兩道檢查降低模型隨意編答案：Corrective RAG 先評分檢索結果，不相關就改寫重查（最多 2 次）；Self-RAG 檢查答案有沒有根據，不合格就重寫。工項拆解由程式直接組出結果，不經 LLM 改寫。',
+                    'MCP 架構：4 個工具包成 MCP server，Agent 透過 MCP client 呼叫並保持連線；網頁選的專案／類別會強制蓋掉模型填的參數。其他支援 MCP 的程式也能直接使用這組工具。',
+                    '全部在本機執行：Ollama 模型、Milvus 向量資料庫、bge-large-zh-v1.5 中文向量模型，MCP 用 stdio 溝通，資料不會外流，沒有網路也能運作。',
+                    '依任務分配模型：評分與改寫查詢、回答可以用不同模型；預設使用 qwen2.5:7b 地端模型，只載入一次。',
                 ],
                 image: './assets/images/BOM0.png',
                 galleryImages: [
@@ -1658,7 +1658,7 @@
                 ],
                 demoVideo: '',
                 categories: ['AI','RAG'],
-                technologies: ['LangChain','Ollama','Milvus','Hugging Face','Python','Gradio','Docker'],
+                technologies: ['LangChain','MCP','Ollama','Milvus','Hugging Face','Python','Gradio','Docker'],
                 techStack: [
                     { category: '程式語言', items: [
                         { name: 'Python', desc: '整個系統主要的程式語言。' },
@@ -1667,9 +1667,16 @@
                         { name: 'LangChain', desc: '串接 AI 模型和工具的框架，讓 Agent 能自己決定要用哪個工具查資料。' },
                         { name: 'Pydantic', desc: '規定 AI 回傳的欄位格式，用在檢索評分、查詢改寫和答案自我檢查，讓程式能穩定判斷下一步。' },
                     ]},
+                    { category: 'MCP', items: [
+                        { name: 'MCP（Model Context Protocol）', desc: '讓 AI 程式使用外部工具的標準規格，可以想成 AI 工具的「標準插頭」。把工具做成 MCP server 後，任何支援 MCP 的程式都能使用。' },
+                        { name: 'FastMCP（MCP Python SDK）', desc: '用 Python 寫 MCP server 的套件。在函式上加標記就能變成 MCP 工具，參數說明會自動提供給 AI 看。' },
+                        { name: 'langchain-mcp-adapters', desc: '把 MCP server 提供的工具轉成 LangChain 工具，讓原本的 Agent 不用大改就能透過 MCP 呼叫工具。' },
+                        { name: 'stdio 傳輸', desc: 'client 直接啟動 server 程式，兩者用標準輸入／輸出傳訊息，不需要網路和連接埠，面試現場沒有網路也能 demo。' },
+                        { name: 'asyncio + threading', desc: 'MCP client 是非同步程式，Agent 是一般同步程式。開一條背景執行緒保持 MCP 連線，同步程式把工具呼叫丟進去等結果。' },
+                    ]},
                     { category: '模型', items: [
-                        { name: 'Ollama本地模型', desc: '負責理解問題和產生答案的 AI 語言模型，網頁上可以隨時切換。模型在自己的電腦上執行，預算資料不會傳到外面。' },
-                        { name: 'BAAI/bge-large-zh-v1.5', desc: '由BAAI推出的中文語意向量模型。它會把每個成本名稱轉成 512 個數字組成的向量，意思越接近的名稱，向量也越接近，就算輸入的名稱不同，還是能找到彼此。' },
+                        { name: 'Ollama本地模型', desc: '負責理解問題和產生答案的 AI 語言模型，網頁上可以隨時切換。模型在自己的電腦上執行，預算資料不會傳到外面。預設使用 qwen2.5:7b（約 4.7GB），回答和評分共用同一個模型，16GB 記憶體也跑得動。' },
+                        { name: 'BAAI/bge-large-zh-v1.5', desc: '由BAAI推出的中文語意向量模型。它會把每個成本名稱轉成 1024 個數字組成的向量，意思越接近的名稱，向量也越接近，就算輸入的名稱不同，還是能找到彼此。' },
                     ]},
                     { category: '資料檢索', items: [
                         { name: 'Milvus', desc: '向量資料庫，存放所有工項和成本項目。就算用詞不同，只要意思接近也找得到。' },
