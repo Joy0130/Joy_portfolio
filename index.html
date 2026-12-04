@@ -1639,7 +1639,7 @@
                 description: '讓使用者用中文查詢營建預算標單的 AI 問答系統。',
                 longDescription: '用 LangChain 實作工具呼叫 Agent，可以查詢工項的成本項目、推薦新標單項目的成本編碼、拆解工項。系統用 Corrective RAG 為檢索結果評分，查不到相關資料時改寫查詢再查；再用 Self-RAG 檢查答案是否有根據，降低模型編造答案的機會。模型在本機用 Ollama 執行，向量資料庫使用 Milvus，介面用 Gradio，回答以串流即時顯示。',
                 reason: '編列新標單時，常要回頭查過去專案的工項、成本項目與成本編碼。這些資料分散在內部系統中，名稱寫法也不一致，用關鍵字很難找齊。這個網頁讓使用者用中文提問，由 LLM Agent 自己選擇工具，查詢工項與成本資料、推薦成本編碼，並拆解工項底下的成本項目，為了讓答案有根據，系統加入兩道檢查：Corrective RAG 會先評分檢索結果，全部不相關時改寫查詢再查；Self-RAG 會在答案產生後檢查是否有根據，不通過就重新產生，工項拆解查詢的結果由程式直接從原始資料組成，不經 LLM 改寫，所以內容和原始資料一致，回應也快。每筆答案都附上資料來源，系統以 Python、LangChain、Milvus（Docker）和 Gradio 開發，使用 bge-large-zh-v1.5 產生中文向量，模型透過 Ollama 在本機執行，資料不會傳到外部服務。',
-                problem: '個人專案實作',
+                problem: '上課後個人專案實作',
                 results: [
                     '介面使用 Gradio，採用串流式對話，可以即時看到 Agent 的思考過程、工具執行進度和答案。',
                     '提問後 Agent 會自己決定要調用哪個工具查資料，再根據查到的資料回答。',
@@ -1665,11 +1665,11 @@
                     ]},
                     { category: 'AI 框架', items: [
                         { name: 'LangChain', desc: '串接 AI 模型和工具的框架，讓 Agent 能自己決定要用哪個工具查資料。' },
-                        { name: 'Pydantic', desc: '規定 AI 回傳資料的格式，例如評分結果一定要有「相關」或「不相關」。' },
+                        { name: 'Pydantic', desc: '規定 AI 回傳的欄位格式，用在檢索評分、查詢改寫和答案自我檢查，讓程式能穩定判斷下一步。' },
                     ]},
                     { category: '模型', items: [
-                        { name: 'Ollama：qwen3.5 等本地模型', desc: '負責理解問題和產生答案的 AI 語言模型，網頁上可以隨時切換。模型在自己的電腦上執行，預算資料不會傳到外面。' },
-                        { name: 'BAAI/bge-large-zh-v1.5', desc: '把中文文字轉成向量（一串數字），讓電腦能比較兩段文字的意思是否相近。' },
+                        { name: 'Ollama本地模型', desc: '負責理解問題和產生答案的 AI 語言模型，網頁上可以隨時切換。模型在自己的電腦上執行，預算資料不會傳到外面。' },
+                        { name: 'BAAI/bge-large-zh-v1.5', desc: '由BAAI推出的中文語意向量模型。它會把每個成本名稱轉成 512 個數字組成的向量，意思越接近的名稱，向量也越接近，就算輸入的名稱不同，還是能找到彼此。' },
                     ]},
                     { category: '資料檢索', items: [
                         { name: 'Milvus', desc: '向量資料庫，存放所有工項和成本項目。就算用詞不同，只要意思接近也找得到。' },
@@ -1696,8 +1696,8 @@
                 title: '成本編碼推薦系統',
                 description: '輸入成本名稱，即可從歷史預算明細找出語意最接近的成本代碼，預設顯示前 10 名。網頁分別使用 NumPy 和 Milvus Lite，方便用同一組條件比較推薦結果與查詢耗時。',
                 longDescription: '輸入成本名稱（也可以加填單位、資源類別、階層路徑），從歷史預算資料找出最接近的成本代碼並排名，再告訴你能不能直接採用，還是要人工確認。網頁分別使用 NumPy 和 Milvus Lite，方便用同一組條件比較推薦結果與查詢耗時。',
-                reason: '個人專案實作，練習如何運用NumPy、Milvus Lite。',
-                problem: '個人專案實作',
+                reason: '營建工程編列預算時，每一筆工項都要對應一個成本代碼，有很多種不同類型的編碼，且同一種工項在不同專案裡常有不同寫法。<br>過去只能靠人工去系統查詢歷史預算，因此常遇到三個問題：<br>- 耗時：一份預算有上千筆明細，而系統未導入向量資料庫，導致查詢速度慢、結果也不夠精準。<br>- 不一致：不同人對同一種工項可能選到不同編碼碼。<br>- 依賴經驗：新人不熟編碼，容易選錯。',
+                problem: '個人發想，公司POC專案',
                 results: [
                     '同時提供 NumPy 與 Milvus Lite 兩種查詢引擎，同一組條件可以直接切換比較；NumPy 檢索加排序耗時中位數約 1.04 ms，Milvus Lite 約 17.83 ms',
                     '在同一個網頁並列 NumPy 與 Milvus Lite原因：<br>1. NumPy 是把全部向量放在記憶體裡，逐筆計算相似度。資料量小的時候簡單又快，但資料越多，記憶體用量和查詢時間都會跟著增加。<br>2. Milvus Lite 是把向量放在磁碟裡，查詢時只讀取需要的部分。資料量大時比較省記憶體，但查詢時間會比 NumPy 慢。',
@@ -2917,8 +2917,8 @@
             project = localizeProject(project);
             document.getElementById('modal-title').textContent = project.title;
             document.getElementById('modal-long-description').textContent = project.longDescription;
-            document.getElementById('modal-reason').textContent = project.reason;
-            document.getElementById('modal-problem').textContent = project.problem;
+            document.getElementById('modal-reason').innerHTML = project.reason;
+            document.getElementById('modal-problem').innerHTML = project.problem;
             document.getElementById('modal-tech-tags').innerHTML = project.technologies.map(tech => `<span class="tech-tag">${tech}</span>`).join('');
             const githubLink = document.getElementById('modal-github-link');
             const automateLink = document.getElementById('modal-automate-link');
