@@ -5,6 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Joy's Portfolio | 個人作品集</title>
+    <meta name="description" content="李依潔的精選作品集，收錄營建預算標單成本分析問答系統、成本編碼推薦、機敏文件去識別化及工作流程自動化等專案。">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="李依潔｜精選作品集">
+    <meta property="og:description" content="瀏覽營建預算標單成本分析問答系統、成本編碼推薦、機敏文件去識別化及工作流程自動化等專案。">
     <link rel="icon" type="image/png" href="./assets/images/favicon.png">
     <link rel="apple-touch-icon" href="./assets/images/favicon.png">
     <link rel="preload" as="image" type="image/webp" href="./assets/images/avatar-512.webp"
@@ -1100,7 +1104,118 @@
                 <div class="h-1 w-16 bg-primary mx-auto mt-4 rounded-full"></div>
             </div>
             <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-8" id="portfolio-grid">
-                <!-- 由 JavaScript 動態生成 -->
+                <article data-project-summary="data-desensitization" class="bg-canvas rounded-xl card-shadow p-6">
+                    <h3 class="text-lg font-bold mb-2 text-ink">機敏文件去識別化</h3>
+                    <p class="text-ink-mute text-sm leading-relaxed">本機端機敏文件去識別化工具。</p>
+                </article>
+                <article data-project-summary="DOC Transform" class="bg-canvas rounded-xl card-shadow p-6">
+                    <h3 class="text-lg font-bold mb-2 text-ink">地端文件翻譯</h3>
+                    <p class="text-ink-mute text-sm leading-relaxed">Doc-translation：地端版文件翻譯網頁</p>
+                </article>
+                <article data-project-summary="BOM Agentic RAG" class="bg-canvas rounded-xl card-shadow p-6">
+                    <h3 class="text-lg font-bold mb-2 text-ink">營建預算標單成本分析問答系統</h3>
+                    <p class="text-ink-mute text-sm leading-relaxed">讓使用者用中文查詢營建預算標單的 AI 問答系統。</p>
+                </article>
+                <article data-project-summary="budget_code_recommand" class="bg-canvas rounded-xl card-shadow p-6">
+                    <h3 class="text-lg font-bold mb-2 text-ink">成本編碼推薦系統</h3>
+                    <p class="text-ink-mute text-sm leading-relaxed">輸入成本名稱，即可從歷史預算明細找出語意最接近的成本代碼，預設顯示前 10 名。網頁分別使用 NumPy 和 Milvus Lite，方便用同一組條件比較推薦結果與查詢耗時。</p>
+                </article>
+                <article data-project-summary="power-automate" class="bg-canvas rounded-xl card-shadow p-6">
+                    <h3 class="text-lg font-bold mb-2 text-ink">水電費帳單RPA流程</h3>
+                    <p class="text-ink-mute text-sm leading-relaxed">運用 Power Automate 與 AI OCR 辨識帳單，自動拋轉財務系統建立傳票。</p>
+                </article>
+                <article data-project-summary="inv" class="bg-canvas rounded-xl card-shadow p-6">
+                    <h3 class="text-lg font-bold mb-2 text-ink">物料管理系統</h3>
+                    <p class="text-ink-mute text-sm leading-relaxed">工務系統-物料管理系統</p>
+                </article>
+                <article data-project-summary="argo-cd-notifications" class="bg-canvas rounded-xl card-shadow p-6">
+                    <h3 class="text-lg font-bold mb-2 text-ink">ArgoCD異常Teams通知</h3>
+                    <p class="text-ink-mute text-sm leading-relaxed">Argo CD Notifications 串接 Microsoft Teams 通知系統。</p>
+                </article>
+                <article data-project-summary="argocd-backup" class="bg-canvas rounded-xl card-shadow p-6">
+                    <h3 class="text-lg font-bold mb-2 text-ink">ArgoCD 自動備份</h3>
+                    <p class="text-ink-mute text-sm leading-relaxed">透過 GitHub Actions 自動備份 ArgoCD 關鍵資源與 RBAC 設定。</p>
+                </article>
+                <article data-project-summary="helm" class="bg-canvas rounded-xl card-shadow p-6">
+                    <h3 class="text-lg font-bold mb-2 text-ink">helm chart repository</h3>
+                    <p class="text-ink-mute text-sm leading-relaxed">透過 Helm 自動化部署 。</p>
+                </article>
+                <article data-project-summary="weekly-report" class="bg-canvas rounded-xl card-shadow p-6">
+                    <h3 class="text-lg font-bold mb-2 text-ink">專案進度追蹤系統</h3>
+                    <p class="text-ink-mute text-sm leading-relaxed">協助部門主管與同仁掌握專案進度，並透過 MCP 讓 AI 直接查詢週報。</p>
+                </article>
+                <article data-project-summary="markitdown web" class="bg-canvas rounded-xl card-shadow p-6">
+                    <h3 class="text-lg font-bold mb-2 text-ink">Markitdown</h3>
+                    <p class="text-ink-mute text-sm leading-relaxed">以 MarkItDown Python API 為核心的文件轉 Markdown 網頁服務。</p>
+                </article>
+                <article data-project-summary="aireview" class="bg-canvas rounded-xl card-shadow p-6">
+                    <h3 class="text-lg font-bold mb-2 text-ink">aireview</h3>
+                    <p class="text-ink-mute text-sm leading-relaxed">Git Commit 前置 AI 分析工具，檢查程式碼安全性。</p>
+                </article>
+                <article data-project-summary="smart-commit" class="bg-canvas rounded-xl card-shadow p-6">
+                    <h3 class="text-lg font-bold mb-2 text-ink">aicommit</h3>
+                    <p class="text-ink-mute text-sm leading-relaxed">串接 Gemini API 自動生成符合 Conventional Commits 規範的 Git commit 訊息。</p>
+                </article>
+                <article data-project-summary="web-ai-assistant" class="bg-canvas rounded-xl card-shadow p-6">
+                    <h3 class="text-lg font-bold mb-2 text-ink">Web AI Assistant</h3>
+                    <p class="text-ink-mute text-sm leading-relaxed">瀏覽器擴充工具，選取網頁文字或圖片即可獲得 AI 即時解釋。</p>
+                </article>
+                <article data-project-summary="my-chatbot" class="bg-canvas rounded-xl card-shadow p-6">
+                    <h3 class="text-lg font-bold mb-2 text-ink">ChatBot</h3>
+                    <p class="text-ink-mute text-sm leading-relaxed">支援多模型切換（Gemini／Ollama）的多對話聊天機器人。</p>
+                </article>
+                <article data-project-summary="python-fpns" class="bg-canvas rounded-xl card-shadow p-6">
+                    <h3 class="text-lg font-bold mb-2 text-ink">推播系統</h3>
+                    <p class="text-ink-mute text-sm leading-relaxed">福委會推播系統。</p>
+                </article>
+                <article data-project-summary="ftcoin" class="bg-canvas rounded-xl card-shadow p-6">
+                    <h3 class="text-lg font-bold mb-2 text-ink">FTCoin</h3>
+                    <p class="text-ink-mute text-sm leading-relaxed">賽博龐克風格的員工點數累積與獎品兌換系統。</p>
+                </article>
+                <article data-project-summary="pdf-spiltter" class="bg-canvas rounded-xl card-shadow p-6">
+                    <h3 class="text-lg font-bold mb-2 text-ink">PDF Splitter</h3>
+                    <p class="text-ink-mute text-sm leading-relaxed">純前端、免安裝的 PDF 批次分割工具。</p>
+                </article>
+                <article data-project-summary="pdf-compressor" class="bg-canvas rounded-xl card-shadow p-6">
+                    <h3 class="text-lg font-bold mb-2 text-ink">PDF_Compressor</h3>
+                    <p class="text-ink-mute text-sm leading-relaxed">高效能 PDF 及圖片 檔案壓縮工具。</p>
+                </article>
+                <article data-project-summary="line-notify" class="bg-canvas rounded-xl card-shadow p-6">
+                    <h3 class="text-lg font-bold mb-2 text-ink">LineNotify 提醒記事本</h3>
+                    <p class="text-ink-mute text-sm leading-relaxed">雲端全自動的 LINE 提醒記事本，免掛機即可定時通知。</p>
+                </article>
+                <article data-project-summary="ai-prompt" class="bg-canvas rounded-xl card-shadow p-6">
+                    <h3 class="text-lg font-bold mb-2 text-ink">AI-Prompt 小幫手</h3>
+                    <p class="text-ink-mute text-sm leading-relaxed">瀏覽器擴充工具，提供常用 AI 提示詞快速複製功能。</p>
+                </article>
+                <article data-project-summary="pay-notify" class="bg-canvas rounded-xl card-shadow p-6">
+                    <h3 class="text-lg font-bold mb-2 text-ink">Pay Notification</h3>
+                    <p class="text-ink-mute text-sm leading-relaxed">Pay Notify 繳費通知機器人</p>
+                </article>
+                <article data-project-summary="python-bank-linebot" class="bg-canvas rounded-xl card-shadow p-6">
+                    <h3 class="text-lg font-bold mb-2 text-ink">台灣銀行查詢黃金價格與匯率 Line Bot</h3>
+                    <p class="text-ink-mute text-sm leading-relaxed">爬取台灣銀行的即時匯率資訊與黃金牌價。</p>
+                </article>
+                <article data-project-summary="Korean-daily" class="bg-canvas rounded-xl card-shadow p-6">
+                    <h3 class="text-lg font-bold mb-2 text-ink">韓語學習小工具</h3>
+                    <p class="text-ink-mute text-sm leading-relaxed">韓語學習網頁。</p>
+                </article>
+                <article data-project-summary="RPA" class="bg-canvas rounded-xl card-shadow p-6">
+                    <h3 class="text-lg font-bold mb-2 text-ink">福委會生日禮券名單自動化</h3>
+                    <p class="text-ink-mute text-sm leading-relaxed">Power Automate + RPA。</p>
+                </article>
+                <article data-project-summary="RPAN" class="bg-canvas rounded-xl card-shadow p-6">
+                    <h3 class="text-lg font-bold mb-2 text-ink">自動擷取工地每日廠商出勤名單</h3>
+                    <p class="text-ink-mute text-sm leading-relaxed">Power Automate + RPA。</p>
+                </article>
+                <article data-project-summary="registration-website" class="bg-canvas rounded-xl card-shadow p-6">
+                    <h3 class="text-lg font-bold mb-2 text-ink">Registration Website</h3>
+                    <p class="text-ink-mute text-sm leading-relaxed">以 Flask 開發的活動報名網站。</p>
+                </article>
+                <article data-project-summary="power-apps" class="bg-canvas rounded-xl card-shadow p-6">
+                    <h3 class="text-lg font-bold mb-2 text-ink">Power apps-手機打卡</h3>
+                    <p class="text-ink-mute text-sm leading-relaxed">運用 Power apps Low Code 打造手機打卡APP。</p>
+                </article>
             </div>
         </div>
     </section>
@@ -1398,6 +1513,239 @@
                     </div>
                 </div>
 
+                <section id="bom-rag-flow" class="mb-10" lang="zh-TW" aria-labelledby="bom-rag-heading" hidden>
+                    <h3 id="bom-rag-heading" class="text-xl font-bold mb-5 text-ink">RAG 流程架構</h3>
+                    <figure class="bg-canvas-soft border border-hairline rounded-xl mb-8">
+                        <figcaption class="border-b border-hairline px-4 py-3 text-ink-secondary text-sm">
+                            <span class="font-bold text-ink">預先建立索引</span>
+                            <span class="block mt-1">預算 JSON → 中文向量 → Milvus</span>
+                        </figcaption>
+                        <svg viewBox="-8 0 448 680" width="448" height="680" role="img"
+                            aria-labelledby="bom-rag-title bom-rag-desc"
+                            class="block w-full mx-auto text-ink" style="height: auto; max-width: 32rem;">
+                            <title id="bom-rag-title">RAG 問答流程架構圖</title>
+                            <desc id="bom-rag-desc">網頁接收提問後，Agent 透過 MCP 選擇工具。語意查詢與編碼推薦經 Corrective RAG 評分，沒有相關結果時改寫重查。語意檢索結果與精確編碼查詢結果都交由 Ollama 產生答案，再由 Self-RAG 驗證，未通過時重寫。工項拆解和未呼叫工具的回覆直接顯示，略過 Self-RAG。</desc>
+                            <defs>
+                                <marker id="bom-rag-arrow" viewBox="0 0 10 10" refX="10" refY="5"
+                                    markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                                    <path d="M0 0L10 5L0 10z" fill="rgb(var(--color-ink-mute))"/>
+                                </marker>
+                            </defs>
+                            <g fill="none" stroke="rgb(var(--color-ink-mute))" stroke-width="1.5" marker-end="url(#bom-rag-arrow)">
+                                <path d="M208 60v32"/>
+                                <path d="M208 144v32"/>
+                                <path d="M308 118h36"/>
+                                <path d="M208 220v40"/>
+                                <path d="M208 236H84q-8 0-8 8v16"/>
+                                <path d="M208 236h124q8 0 8 8v16"/>
+                                <path d="M76 328v32"/>
+                                <path d="M76 424v32"/>
+                                <path d="M208 328v128"/>
+                                <path d="M142 508v32"/>
+                                <path d="M142 592v32"/>
+                                <path d="M340 328v296"/>
+                                <path d="M416 144v480"/>
+                                <g stroke-dasharray="4 3">
+                                    <path d="M16 392H6q-6 0-6-6v-86q0-6 6-6h10"/>
+                                    <path d="M16 566H6q-6 0-6-6v-72q0-6 6-6h10"/>
+                                </g>
+                            </g>
+                            <g fill="rgb(var(--color-canvas))" stroke="rgb(var(--color-hairline))">
+                                <rect x="108" y="16" width="200" height="44" rx="12"/>
+                                <rect x="108" y="92" width="200" height="52" rx="8"/>
+                                <rect x="344" y="92" width="80" height="52" rx="8"/>
+                                <rect x="108" y="176" width="200" height="44" rx="8"/>
+                                <rect x="16" y="260" width="120" height="68" rx="8"/>
+                                <rect x="148" y="260" width="120" height="68" rx="8"/>
+                                <rect x="280" y="260" width="120" height="68" rx="8"/>
+                                <rect x="16" y="360" width="120" height="64" rx="8" stroke="rgb(var(--color-primary))"/>
+                                <rect x="16" y="456" width="252" height="52" rx="8"/>
+                                <rect x="16" y="540" width="252" height="52" rx="8" stroke="rgb(var(--color-primary))"/>
+                                <rect x="16" y="624" width="408" height="44" rx="12"/>
+                            </g>
+                            <g fill="currentColor" text-anchor="middle" font-size="16" font-weight="600">
+                                <text x="208" y="44">網頁中提問與篩選條件</text>
+                                <text x="208" y="114">LangChain Agent</text>
+                                <text x="208" y="204">MCP 呼叫工具</text>
+                                <text x="76" y="282">語意查詢</text>
+                                <text x="76" y="300">成本編碼推薦</text>
+                                <text x="208" y="290">編碼精確查詢</text>
+                                <text x="340" y="288">工項拆解</text>
+                                <text x="76" y="382" font-size="14">Corrective RAG</text>
+                                <text x="142" y="478">Ollama 串流作答</text>
+                                <text x="142" y="562">Self-RAG</text>
+                                <text x="220" y="652">回到網頁顯示結果</text>
+                            </g>
+                            <g fill="rgb(var(--color-ink-secondary))" text-anchor="middle" font-size="12">
+                                <text x="208" y="132">整理對話脈絡、選擇工具</text>
+                                <text x="384" y="114">未呼叫工具</text>
+                                <text x="384" y="130">直接回覆</text>
+                                <text x="76" y="318">Milvus 取候選資料</text>
+                                <text x="208" y="310">查原始預算明細</text>
+                                <text x="340" y="306">比對工項、整理明細</text>
+                                <text x="340" y="320">直接輸出</text>
+                                <text x="76" y="400">逐筆評估相關性</text>
+                                <text x="76" y="416">不相關就改寫重查</text>
+                                <text x="142" y="496">根據工具結果與來源作答</text>
+                                <text x="142" y="580">核對依據與切題性，未通過則重寫</text>
+                            </g>
+                        </svg>
+                    </figure>
+
+                    <div class="space-y-3 text-ink-secondary text-sm leading-relaxed">
+                        <section>
+                            <h4 class="text-lg font-bold text-ink mb-2">建立索引</h4>
+                            <p><code>bom_build_db.py</code> 讀取各專案的預算 JSON，將工項、階層、成本項目、編碼、單位與資源類別整理成可檢索的文字，用 <code>BAAI/bge-large-zh-v1.5</code> 轉成向量，再連同文字及來源欄位存入 Milvus。語意檢索用向量找出用詞不同但意思相近的項目，精確查詢則透過程式從原始 JSON 建立的索引取得工項明細。</p>
+                        </section>
+
+                        <section>
+                            <h4 class="text-lg font-bold text-ink mb-2">在網頁中提問、Agent 選工具</h4>
+                            <p>使用者以中文提問，並可指定專案或類別。Agent 在處理新問題前保留最近 3 輪對話，舊工具結果只保留前 200 字，再把目前的查詢範圍附在問題前。LangChain Agent 以本機 Ollama 模型判斷該用哪個工具，將查詢結果帶回對話，單次工具迴圈最多 6 輪。例如先用名稱找到工項，再用編碼查明細。</p>
+                        </section>
+
+                        <section>
+                            <h4 class="text-lg font-bold text-ink mb-2">MCP 呼叫與四個查詢工具</h4>
+                            <p>Agent 經 MCP 用本機的標準輸入與輸出傳遞工具呼叫。呼叫前，程式先套用網頁選的範圍。指定專案就只查該專案，否則按類別查詢。若兩個選單都選「全部」，沿用 Agent 提供的工具參數。改寫查詢時也會保留已指定的範圍。</p>
+                            <dl class="bg-canvas-soft border border-hairline rounded-xl p-4 mt-4 space-y-4">
+                                <div>
+                                    <dt class="font-bold text-ink">工項與成本語意查詢 <code>search_bom</code></dt>
+                                    <dd>適合只知道名稱或用途時使用。Milvus 預設取回 8 筆候選，經相關性評分後，回傳工項、成本項目和來源。需要該工項的成本清單時，Agent 可接著呼叫明細工具。</dd>
+                                </div>
+                                <div>
+                                    <dt class="font-bold text-ink">工項明細 <code>get_item_detail</code></dt>
+                                    <dd>用工項編碼或 ID 精確比對從預算 JSON 建立的索引，取得階層、成本清單與來源。最多列出 10 個符合工項，每個工項最多顯示 30 筆成本項目。</dd>
+                                </div>
+                                <div>
+                                    <dt class="font-bold text-ink">成本編碼推薦 <code>suggest_cost_code</code></dt>
+                                    <dd>以新工項的描述檢索 20 筆候選，評分後按成本編碼與資源類別分組。依通過評分的案例數排序，同分時比最高相似度。預設回傳前 3 組編碼結果，附單位、歷史案例與來源。</dd>
+                                </div>
+                                <div>
+                                    <dt class="font-bold text-ink">工項拆解 <code>breakdown_item</code></dt>
+                                    <dd>先在 Milvus 比對工項名稱是否包含關鍵字，找不到時再找語意最接近的 3 個工項名稱。從原始 JSON 取出成本明細，合併內容完全相同的工項並列出各自的來源位置。整理好的結果直接顯示，略過模型作答與 Self-RAG。</dd>
+                                </div>
+                            </dl>
+                        </section>
+                    </div>
+                </section>
+
+                <section id="weekly-mcp-flow" class="mb-10" lang="zh-TW" aria-labelledby="weekly-mcp-heading" hidden>
+                    <h3 id="weekly-mcp-heading" class="text-xl font-bold mb-5 text-ink">MCP 運作架構</h3>
+                    <figure class="bg-canvas-soft border border-hairline rounded-xl mb-8">
+                        <figcaption class="border-b border-hairline px-4 py-3 text-ink-secondary text-sm">
+                            <span class="font-bold text-ink">同一個 MCP Server，兩種用戶端共用</span>
+                            <span class="block mt-1">網頁問答框走 Streamable HTTP：wsr-mcp 以容器常駐，後端透過內部網路呼叫，適合多人同時從網頁使用。</span>
+                            <span class="block mt-1">Claude Desktop 走 stdio：Claude Desktop 在本機直接啟動 wsr-mcp，用標準輸入／輸出傳訊息，不需要開網路連接埠，適合個人在電腦上查詢。</span>
+                            <span class="block mt-1">兩種方式只差在連線方式，工具程式完全相同，用參數 <code>--transport</code> 切換。</span>
+                        </figcaption>
+                        <svg viewBox="-36 0 476 632" width="476" height="632" role="img"
+                            aria-labelledby="weekly-mcp-title weekly-mcp-desc"
+                            class="block w-full mx-auto text-ink" style="height: auto; max-width: 32rem;">
+                            <title id="weekly-mcp-title">週報系統 MCP 架構圖</title>
+                            <desc id="weekly-mcp-desc">前台 AI 問答框把問題送到 Nginx，再交給 FastAPI 的問答 API。問答 API 一邊和本機 Ollama 模型對話，一邊用 Streamable HTTP 呼叫 wsr-mcp。Claude Desktop 也能用 stdio 直接連到同一個 wsr-mcp。wsr-mcp 提供 4 個唯讀工具，透過公開 REST API 讀取 SQLite 裡已發布的週報。查到的資料沿原路回傳：網頁由 Ollama 整理成答案，用 SSE 串流回問答框並附上來源；Claude Desktop 則經 stdio 直接收到工具結果。</desc>
+                            <defs>
+                                <marker id="weekly-mcp-arrow" viewBox="0 0 10 10" refX="10" refY="5"
+                                    markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                                    <path d="M0 0L10 5L0 10z" fill="rgb(var(--color-ink-mute))"/>
+                                </marker>
+                            </defs>
+                            <g fill="none" stroke="rgb(var(--color-ink-mute))" stroke-width="1.5" marker-end="url(#weekly-mcp-arrow)">
+                                <path d="M116 60v36"/>
+                                <path d="M116 148v28"/>
+                                <path d="M116 248v52"/>
+                                <path d="M220 214h24" marker-start="url(#weekly-mcp-arrow)"/>
+                                <path d="M408 36h12q8 0 8 8v272q0 8-8 8h-8" marker-start="url(#weekly-mcp-arrow)"/>
+                                <path d="M16 596h-16q-8 0-8-8v-544q0-8 8-8h12" stroke-dasharray="4 3"/>
+                                <path d="M212 456v32"/>
+                                <path d="M212 540v28"/>
+                            </g>
+                            <g fill="rgb(var(--color-canvas))" stroke="rgb(var(--color-hairline))">
+                                <rect x="16" y="12" width="200" height="48" rx="20"/>
+                                <rect x="248" y="12" width="160" height="48" rx="20"/>
+                                <rect x="16" y="100" width="200" height="48" rx="8"/>
+                                <rect x="16" y="180" width="200" height="68" rx="8"/>
+                                <rect x="248" y="180" width="160" height="68" rx="8"/>
+                                <rect x="16" y="304" width="392" height="152" rx="8" stroke="rgb(var(--color-primary))"/>
+                                <rect x="32" y="356" width="172" height="40" rx="6"/>
+                                <rect x="220" y="356" width="172" height="40" rx="6"/>
+                                <rect x="32" y="404" width="172" height="40" rx="6"/>
+                                <rect x="220" y="404" width="172" height="40" rx="6"/>
+                                <rect x="16" y="492" width="392" height="48" rx="8"/>
+                                <rect x="16" y="572" width="392" height="48" rx="20"/>
+                            </g>
+                            <g fill="currentColor" text-anchor="middle" font-size="16" font-weight="600">
+                                <text x="116" y="34">前台 AI 問答框</text>
+                                <text x="328" y="34">Claude Desktop</text>
+                                <text x="116" y="122">Nginx</text>
+                                <text x="116" y="204">FastAPI /api/chat</text>
+                                <text x="328" y="204">Ollama</text>
+                                <text x="212" y="328">wsr-mcp（MCP Server）</text>
+                                <text x="212" y="514">FastAPI 公開 REST API</text>
+                                <text x="212" y="594">SQLite（FTS5 全文搜尋）</text>
+                            </g>
+                            <g fill="currentColor" text-anchor="middle" font-size="13" font-family="ui-monospace, monospace">
+                                <text x="118" y="373">list_systems</text>
+                                <text x="306" y="373">search_reports</text>
+                                <text x="118" y="421">list_reports</text>
+                                <text x="306" y="421">get_report</text>
+                            </g>
+                            <g fill="rgb(var(--color-ink-secondary))" text-anchor="middle" font-size="12">
+                                <text x="116" y="52">SSE 逐字串流</text>
+                                <text x="328" y="52">MCP stdio 直接連線</text>
+                                <text x="116" y="140">限流 10 次/分、關閉緩衝</text>
+                                <text x="116" y="222">MCP Client + Tool 迴圈</text>
+                                <text x="116" y="238">保底搜尋、程式附上出處</text>
+                                <text x="328" y="222">qwen3.5:9b</text>
+                                <text x="328" y="238">地端模型</text>
+                                <text x="212" y="346">4 個唯讀 Tool</text>
+                                <text x="118" y="389">列出系統</text>
+                                <text x="306" y="389">搜尋週報</text>
+                                <text x="118" y="437">系統週報清單</text>
+                                <text x="306" y="437">讀取週報全文</text>
+                                <text x="212" y="532">只回傳已發布週報</text>
+                                <text x="216" y="476" text-anchor="start">httpx 呼叫</text>
+                                <text x="124" y="280" text-anchor="start">Streamable HTTP</text>
+                                <text x="124" y="84" text-anchor="start">POST /api/chat</text>
+                                <text x="-18" y="316" transform="rotate(-90 -18 316)">回程：查詢結果原路回傳 → Ollama 整理答案 → SSE 串流回問答框並附來源</text>
+                            </g>
+                        </svg>
+                    </figure>
+
+                    <div class="space-y-3 text-ink-secondary text-sm leading-relaxed">
+                        <section>
+                            <h4 class="text-lg font-bold text-ink mb-2">Tool 只寫一次，兩種用戶端共用</h4>
+                            <p>查詢週報的工具寫成一個 MCP Server（<code>wsr-mcp</code>），用 <code>--transport</code> 切換傳輸方式。網頁後端用 Streamable HTTP 連線，Claude Desktop 用 stdio 直接啟動它。HTTP 模式設成 stateless，每個請求各自獨立，任一邊重啟都不會留下失效的連線。後端問答程式不知道工具怎麼實作，只透過 <code>list_tools</code> 和 <code>call_tool</code> 使用；之後換模型或換用戶端，工具都不用改。</p>
+                        </section>
+
+                        <section>
+                            <h4 class="text-lg font-bold text-ink mb-2">MCP Server 不直接讀資料庫</h4>
+                            <p>wsr-mcp 用 <code>httpx</code> 呼叫週報系統的公開 REST API。這樣「只能看已發布週報」的規則只寫在 API 一個地方，AI 繞不過去；FTS5 與 LIKE 混合搜尋也直接沿用，SQLite 只由後端存取。AI 讀週報時加上 <code>?track=false</code>，不會灌高瀏覽次數。</p>
+                            <dl class="bg-canvas-soft border border-hairline rounded-xl p-4 mt-4 space-y-4">
+                                <div>
+                                    <dt class="font-bold text-ink">列出系統 <code>list_systems</code></dt>
+                                    <dd>回傳每個系統的代碼、名稱和已發布週報數，讓模型知道可以查哪些系統。</dd>
+                                </div>
+                                <div>
+                                    <dt class="font-bold text-ink">搜尋週報 <code>search_reports</code></dt>
+                                    <dd>搜尋標題、摘要、內文、與會人員和附件檔名，可再用系統或標籤篩選，最多回傳 5 筆。系統可填代碼或中文簡稱，輸入「工務」也能對到「工務系統」。結果會標出關鍵字出現在哪個欄位，並附摘錄與連結。</dd>
+                                </div>
+                                <div>
+                                    <dt class="font-bold text-ink">系統週報清單 <code>list_reports</code></dt>
+                                    <dd>列出某個系統的週報，依週次由新到舊，附附件數與連結。</dd>
+                                </div>
+                                <div>
+                                    <dt class="font-bold text-ink">讀取週報全文 <code>get_report</code></dt>
+                                    <dd>回傳全文、與會人員、標籤與附件連結。心智圖區塊換成「已省略」，全文截到約 3000 字，避免塞爆模型的上下文。</dd>
+                                </div>
+                            </dl>
+                        </section>
+
+                        <section>
+                            <h4 class="text-lg font-bold text-ink mb-2">後端 Tool 迴圈與保底機制</h4>
+                            <p>後端把 MCP 的 <code>inputSchema</code> 轉成 Ollama 的 tools 格式，並簡化欄位讓小模型好理解。一次問答最多跑 5 輪工具，超過就強制作答。9B 小模型不一定照規則做，所以關鍵步驟改由程式保證：模型沒查資料就想回答，後端替它搜尋；搜尋沒結果，後端自動縮短關鍵字重試；出處由程式依實際讀過的週報附上。和週報無關的問題，不經過模型，0.4 秒內回覆固定句子。</p>
+                        </section>
+                    </div>
+                </section>
+
                 <div id="modal-techstack-container" class="mb-10" style="display: none;">
                     <h3 class="text-xl font-bold mb-5 text-ink" data-i18n="modal.techStack">使用技術說明</h3>
                     <div class="grid md:grid-cols-2 gap-4" id="modal-techstack"></div>
@@ -1482,11 +1830,17 @@
             { id: 'course-11', type: 'course', name: 'Google Analytics (分析) 的基礎知識', issuer: 'Google', date: '2019', image: './assets/images/certs/Google Analytics (分析) 的基礎知識.png' }
         ];
 
+        // Read the published summaries before rendering the interactive cards.
+        const projectSummaries = new Map(
+            Array.from(document.querySelectorAll('#portfolio-grid [data-project-summary]'), summary => [
+                summary.dataset.projectSummary,
+                { title: summary.querySelector('h3').textContent, description: summary.querySelector('p').textContent }
+            ])
+        );
+
         const projects = [
             {
                 id: 'data-desensitization',
-                title: '機敏文件去識別化',
-                description: '本機端機敏文件去識別化工具。',
                 longDescription: '這是可在本機/內網運行的機敏文件去識別化工具，整合文件解析、OCR 與影像辨識技術，支援 DOCX、XLSX、CSV、數位版與掃描版 PDF，並提供工程圖說模式。可自動偵測姓名、電話、地址、身分證、統編、銀行帳號、金額、公司、Logo、印章與簽名等敏感資訊，並提供遮蔽、文字取代、刪除、人工覆核及圖片白名單功能，協助使用者在分享文件前快速移除機敏資訊，降低人工處理時間、漏遮與資料外洩風險。',
                 reason: '公司內部的機敏文件需要去識別化後才能在外部系統使用。',
                 problem: '降低人工逐頁塗黑的時間成本，以及漏遮、遮錯或只做視覺覆蓋的風險；解決掃描文件沒有文字層、一般文字搜尋無法處理的問題；統一不同文件格式的處理方式，減少多套軟體來回操作；透過人工覆核、自訂關鍵字、取代規則及白名單，改善全自動偵測容易誤判的問題；文件、OCR 均可在本機或內網執行，避免將機敏資料上傳外部服務。',
@@ -1565,13 +1919,11 @@
             },
             {
                 id: 'DOC Transform',
-                title: '地端文件翻譯',
-                description: 'Doc-translation：地端版文件翻譯網頁',
                 longDescription: '地端版文件翻譯網頁，使用者可以在本地瀏覽器中上傳文件並進行翻譯，無需將文件上傳至伺服器，保障資料安全性。',
                 reason: '企業中有許多敏感文件需要翻譯，雖然有外部企業版AI可以使用，但還是有資安疑慮。',
                 problem: '不需透過外部軟體執行，確保檔案不外流;將文件翻譯的工作交給地端網頁執行，不浪費企業版AI的額度。',
                 results: [
-                    '所有處理皆在本地瀏覽器完成，無需上傳伺服器。',
+                    '翻譯模型部署於公司內部，文件內容無需傳送至外部 AI 服務。',
                     '支援pdf、docx。',
                     '來源語言支援：英文、日文、中文、韓文。',
                     '目標語言支援：繁體中文、英文、日文、簡體中文。',
@@ -1635,13 +1987,12 @@
             },
             {
                 id: 'BOM Agentic RAG',
-                title: '營建預算標單成本分析問答系統',
-                description: '讓使用者用中文查詢營建預算標單的 AI 問答系統。',
                 longDescription: '用 LangChain 實作工具呼叫 Agent，可以查詢工項的成本項目、推薦新標單項目的成本編碼、拆解工項。系統用 Corrective RAG 為檢索結果評分，查不到相關資料時改寫查詢再查；再用 Self-RAG 檢查答案是否有根據，降低模型編造答案的機會。模型在本機用 Ollama 執行，向量資料庫使用 Milvus，介面用 Gradio，回答以串流即時顯示。',
-                reason: '編列新標單時，常要回頭查過去專案的工項、成本項目與成本編碼。這些資料分散在內部系統中，名稱寫法也不一致，用關鍵字很難找齊。這個網頁讓使用者用中文提問，由 LLM Agent 自己選擇工具，查詢工項與成本資料、推薦成本編碼，並拆解工項底下的成本項目，為了讓答案有根據，系統加入兩道檢查：Corrective RAG 會先評分檢索結果，全部不相關時改寫查詢再查；Self-RAG 會在答案產生後檢查是否有根據，不通過就重新產生，工項拆解查詢的結果由程式直接從原始資料組成，不經 LLM 改寫，所以內容和原始資料一致，回應也快。每筆答案都附上資料來源，系統以 Python、LangChain、Milvus（Docker）和 Gradio 開發，使用 bge-large-zh-v1.5 產生中文向量，模型透過 Ollama 在本機執行，資料不會傳到外部服務。',
-                problem: '上課後個人專案實作',
+                reason: '這是上課後完成的個人專案。我把課程中的檢索與問答方法用在營建預算標單，讓使用者能用中文提問、查詢工項、比對成本編碼，並回查資料來源。模型與資料庫都在本機執行。',
+                problem: '編列新標單時，常要翻查舊專案的工項、成本明細和編碼。資料分散在內部系統，同一工項也可能有不同寫法。用關鍵字搜尋容易漏掉相關案例，得花時間逐一比對成本明細和編碼。',
+                showRagFlow: true,
                 results: [
-                    'Agent 自己選工具回答三種問題：工項與成本查詢、成本編碼推薦、工項拆解；Gradio 串流即時顯示思考過程、工具進度和答案。',
+                    'Agent 自己選工具回答三種問題：工項與成本查詢、成本編碼推薦、工項拆解；網頁回答使用串流即時顯示思考過程、工具進度和答案。',
                     '兩道檢查降低模型隨意編答案：Corrective RAG 先評分檢索結果，不相關就改寫重查（最多 2 次）；Self-RAG 檢查答案有沒有根據，不合格就重寫。工項拆解由程式直接組出結果，不經 LLM 改寫。',
                     'MCP 架構：4 個工具包成 MCP server，Agent 透過 MCP client 呼叫並保持連線；網頁選的專案／類別會強制蓋掉模型填的參數。其他支援 MCP 的程式也能直接使用這組工具。',
                     '全部在本機執行：Ollama 模型、Milvus 向量資料庫、bge-large-zh-v1.5 中文向量模型，MCP 用 stdio 溝通，資料不會外流，沒有網路也能運作。',
@@ -1658,7 +2009,7 @@
                 ],
                 demoVideo: '',
                 categories: ['AI','RAG'],
-                technologies: ['LangChain','MCP','Ollama','Milvus','Hugging Face','Python','Gradio','Docker'],
+                technologies: ['LangChain','RAG','MCP','Ollama','Milvus','Hugging Face','Python','Docker'],
                 techStack: [
                     { category: '程式語言', items: [
                         { name: 'Python', desc: '整個系統主要的程式語言。' },
@@ -1700,8 +2051,6 @@
             },
             {
                 id: 'budget_code_recommand',
-                title: '成本編碼推薦系統',
-                description: '輸入成本名稱，即可從歷史預算明細找出語意最接近的成本代碼，預設顯示前 10 名。網頁分別使用 NumPy 和 Milvus Lite，方便用同一組條件比較推薦結果與查詢耗時。',
                 longDescription: '輸入成本名稱（也可以加填單位、資源類別、階層路徑），從歷史預算資料找出最接近的成本代碼並排名，再告訴你能不能直接採用，還是要人工確認。網頁分別使用 NumPy 和 Milvus Lite，方便用同一組條件比較推薦結果與查詢耗時。',
                 reason: '營建工程編列預算時，每一筆工項都要對應一個成本代碼，有很多種不同類型的編碼，且同一種工項在不同專案裡常有不同寫法。<br>過去只能靠人工去系統查詢歷史預算，因此常遇到三個問題：<br>- 耗時：一份預算有上千筆明細，而系統未導入向量資料庫，導致查詢速度慢、結果也不夠精準。<br>- 不一致：不同人對同一種工項可能選到不同編碼碼。<br>- 依賴經驗：新人不熟編碼，容易選錯。',
                 problem: '個人發想，公司POC專案',
@@ -1753,8 +2102,6 @@
             },
             {
                 id: 'power-automate',
-                title: '水電費帳單RPA流程',
-                description: '運用 Power Automate 與 AI OCR 辨識帳單，自動拋轉財務系統建立傳票。',
                 longDescription: '本流程透過 Power Automate 結合 AI Hub 建立水電費帳單範本。系統會自動執行 OCR 影像辨識，精準擷取帳單關鍵數據，並將資訊無縫串接至財務系統自動開立傳票。此方案能免除人工登打作業，大幅提升帳務處理效率與正確性。',
                 reason: '傳統水電帳單仰賴人工登打，每月繁瑣的重複性作業不僅耗費有限的會計人力，更降低了整體財務處理效能。',
                 problem: '以 AI 自動化取代人工登打，徹底解決耗時、易錯且過度消耗會計人力的重複性作業。',
@@ -1771,8 +2118,6 @@
             },
             {
                 id: 'inv',
-                title: '物料管理系統',
-                description: '工務系統-物料管理系統',
                 longDescription: '工地管理物料使用的系統',
                 reason: '原本系統只有單純為管理單位設計，只能讓工地物料管理員以及物管課單位同仁使用，實際工地一般同仁需要領取或使用物料都需要透過工地物料管理員，且物料借出後物料管理員只能靠紙本追蹤，導致管理上較為繁瑣且容易出錯。',
                 problem: '物料領用、歸還、盤點作業繁瑣且容易出錯',
@@ -1807,8 +2152,6 @@
             },
             {
                 id: 'argo-cd-notifications',
-                title: 'ArgoCD異常Teams通知',
-                description: 'Argo CD Notifications 串接 Microsoft Teams 通知系統。',
                 longDescription: '這是一個 DevOps 工具專案，將 Argo CD 的部署狀態即時推送到 Teams 頻道中，並自動透過AI分析部署內容是否有異常，讓開發者可以快速知道部署狀態以及是否有異常。',
                 reason: '開發團隊需開啟Argo CD 才可以即時掌握 Kubernetes 的部署成功或失敗狀態。',
                 problem: '部署失敗時需開啟多個畫面查詢錯誤原因，導致修復時間延遲。',
@@ -1835,8 +2178,6 @@
             },
             {
                 id: 'argocd-backup',
-                title: 'ArgoCD 自動備份',
-                description: '透過 GitHub Actions 自動備份 ArgoCD 關鍵資源與 RBAC 設定。',
                 longDescription: '透過Github Actions中的Runners功能，自建Linux Runner連接Kubernetes 叢集，每日定時將ArgoCD的Application、AppProject、RBAC、通知設定等資源自動備份，如有變更則 commit&Push 回GitHub保存，機敏Secret則僅保留於Kubernetes環境中。',
                 reason: 'ArgoCD 叢集設定一旦誤刪或損毀，缺乏版本化備份難以還原。',
                 problem: '手動匯出設定容易遺漏，且無法追蹤變更歷史。',
@@ -1861,8 +2202,6 @@
             },
             {
                 id: 'helm',
-                title: 'helm chart repository',
-                description: '透過 Helm 自動化部署 。',
                 longDescription: 'Helm Chart 倉庫（Chart Repository），集中管理 公司主要系統與周邊服務的 Kubernetes 部署定義。所有 chart 打包後透過 GitHub Actions 自動發佈到 GitHub Pages（gh-pages 分支），對外以 Helm repo 形式提供安裝。',
                 reason: '隨這公司開發微服務（Microservices）系統，單一大型專案轉變為多個小型專案，各專案陸續容器化，團隊在 Kubernetes 上要維運的服務數量快速成長，因此本專案將所有服務收斂為 標準化的 Helm Chart 倉庫，並搭配 GitHub Actions 建立 自動打包 → 發佈到 GitHub Pages 的 Chart Repository，讓部署從「改 YAML」變成「調 values + helm install」。',
                 problem: [
@@ -1888,12 +2227,16 @@
             },
             {
                 id: 'weekly-report',
-                title: '專案進度追蹤系統',
-                description: '協助部門主管與同仁掌握專案進度。',
-                longDescription: '協助部門主管與同仁掌握專案進度的系統。後台可編輯彙整週報，前台呈現可以在會議中作為報告使用。',
+                longDescription: '協助部門主管與同仁掌握專案進度的系統。後台可編輯彙整週報，前台呈現可以在會議中作為報告使用。新增 AI 問答功能：把查詢週報的工具寫成 MCP Server，使用者用口語提問，本機 Ollama 模型透過 MCP 工具查詢週報後整理成答案，並附上來源週報。同一個 MCP Server 也能讓 Claude Desktop 直接使用。',
                 reason: '需要一個協助部門主管與同仁掌握專案進度的系統。',
-                problem: '協助主管可以快速掌握各專案進度、且能針對各專案的進度進行討論。',
+                problem: '協助主管可以快速掌握各專案進度、且能針對各專案的進度進行討論。<br>原本要找資料得先猜關鍵字，再一篇一篇點開看。現在可以直接問「SAP 最近有哪些延遲」，系統會跨多篇週報整理答案並附上出處；資料都在公司內部處理，不會送到外部雲端 AI。',
+                showMcpFlow: true,
                 results: [
+                    'MCP Server（wsr-mcp）：用官方 Python SDK 寫成 4 個唯讀 Tool（列出系統、搜尋週報、系統週報清單、讀取全文），全部標上 readOnlyHint。同一份程式支援 stdio 與 Streamable HTTP，網頁後端和 Claude Desktop 共用，工具只寫一次。',
+                    'MCP Server 不直接讀資料庫：透過公開 REST API 取資料，「只能看已發布週報」的權限規則只寫在一個地方，AI 繞不過去；搜尋邏輯也直接沿用。',
+                    'AI 問答框：FastAPI 當 MCP Client，把 MCP 工具轉成 Ollama 格式，跑最多 5 輪的 Tool 迴圈；用 SSE 串流即時顯示工具進度與答案，並由程式附上實際讀過的來源週報。',
+                    '防止小模型亂答：模型不查資料就回答時，後端替它搜尋；查無結果時自動縮短關鍵字重試；無關問題不經過模型，回覆時間從 35～42 秒降到 0.4 秒內。',
+                    '安全與部署：Nginx 限流每分鐘 10 次、關閉緩衝支援串流；輸入用 Pydantic 驗證，回答經 DOMPurify 清理防 XSS；開發中順便修掉公開 API 可看到草稿的漏洞。wsr-mcp 以容器部署，只在內部網路開放。',
                     '完整的週報管理平台：此專案已完成前後端一體化的「週報系統」，涵蓋公開前台、管理後台、API、資料庫與部署方案，支援各種專案的週報目錄與詳情展示。',
                     '後台內容治理完整：已實作登入保護的後台週報 CRUD、狀態切換（draft/published）、標籤管理、系統管理與儀表板統計，可支援日常維運與內容編修。',
                     '搜尋能力成熟：後端整合 SQLite FTS5 與 LIKE fallback，支援全文搜尋、摘要高亮與短詞補救機制，能查詢公開週報內容。',
@@ -1914,8 +2257,8 @@
                     { src: "./assets/images/report8.png", caption: "後台-Keycloak登入" },
                 ],
                 demoVideo: '',
-                categories: ['web'],
-                technologies: ['Python', 'JavaScript', 'FastAPI', 'SQLite', 'Docker'],
+                categories: ['web', 'AI'],
+                technologies: ['Python', 'JavaScript', 'FastAPI', 'SQLite', 'MCP', 'Ollama', 'Docker'],
                 techStack: [
                         { category: '程式語言', items: [
                             { name: 'Python 3.12', desc: '後端主要程式語言。' },
@@ -1923,6 +2266,18 @@
                             { name: 'HTML / CSS', desc: '建立網頁結構與外觀。' },
                             { name: 'SQL', desc: '查詢資料及建立全文搜尋索引。' },
                             { name: 'Bash', desc: '執行備份與還原腳本。' },
+                        ]},
+                        { category: 'MCP', items: [
+                            { name: 'MCP（Model Context Protocol）', desc: '讓 AI 程式使用外部工具的標準規格，可以想成 AI 工具的「標準插頭」。工具做成 MCP Server 後，任何支援 MCP 的程式都能使用。' },
+                            { name: 'MCP Python SDK（MCPServer）', desc: '官方 Python 套件 2.x 版。在函式上加標記就變成 MCP 工具，參數說明會自動提供給 AI 看。' },
+                            { name: 'Streamable HTTP', desc: 'MCP Server 獨立運行，透過 HTTP 溝通，給容器裡的網頁後端使用。設成 stateless，每個請求各自獨立。' },
+                            { name: 'stdio 傳輸', desc: '用戶端直接啟動 Server 程式，用標準輸入／輸出傳訊息，給 Claude Desktop 和 MCP Inspector 使用。' },
+                            { name: 'Tool 標註', desc: 'readOnlyHint、idempotentHint 告訴用戶端這些工具只會讀資料，符合最小權限原則。' },
+                        ]},
+                        { category: 'AI 問答', items: [
+                            { name: 'Ollama（qwen3.5:9b）', desc: '在本機執行的 AI 模型，負責理解問題和整理答案，資料不會送到外部。換模型只要改環境變數。' },
+                            { name: 'Tool Calling 迴圈', desc: '模型決定要呼叫哪個工具，後端透過 MCP 執行後把結果交回模型，最多 5 輪。' },
+                            { name: 'SSE（Server-Sent Events）', desc: '伺服器一段一段把答案推給瀏覽器，使用者能即時看到工具進度和文字。' },
                         ]},
                         { category: '後端與 API', items: [
                             { name: 'FastAPI', desc: '提供網站 API、檔案上傳及權限檢查。' },
@@ -1970,13 +2325,11 @@
             },
             {
                 id: 'markitdown web',
-                title: 'Markitdown',
-                description: '以 MarkItDown Python API 為核心的文件轉 Markdown 網頁服務。',
                 longDescription: '以 MarkItDown Python API 為核心的文件轉 Markdown 格式的網頁服務，透過 Docker 提供穩定、一致的執行環境，支援 PDF、Word、網址 等多種格式轉檔。',
                 reason: '直接把原始文件交給企業版 AI 會消耗大量 Token，排版也會影響 AI 判讀，所以開發這個內部網頁工具：先把文件轉成 Markdown，檔案不外流，也能省下 AI 額度。',
                 problem: '原本都要在外部網頁轉檔，現在使用者可以直接透過內部網頁把文件轉成 Markdown，檔案不會外流，轉換也不用到企業版 AI 的額度；轉好的文件再交給 AI 讀取，能節省 Token 使用，AI 也更容易抓到重點。',
                 results: [
-                    '所有處理皆在本地瀏覽器完成，無需上傳伺服器。',
+                    '所有處理皆在本地瀏覽器完成，保障資料安全性。',
                     '支援多種檔案格式，如pdf、docx、doc、pptx、ppt、xlsx、xls、csv、tsv、html、htm、xml、json、txt、網頁連結。',
                     'URL 抓取功能與 SSRF 防護:透過 DNS 解析取得目標 IP，再驗證該 IP 是否為內網或保留位址。即使攻擊者使用自訂域名（如 http://my-trick.com）但 DNS 指向內網 IP，會被擋下。',
                     '資料安全性：沒有任何資料庫或持久儲存用來保存上傳內容或轉換結果，透過/tmp 掛載 tmpfs 資料僅存在記憶體，轉換完成後立即刪除暫存檔，保障資料安全性。',
@@ -2001,28 +2354,24 @@
             },
             {
                 id: 'aireview',
-                title: 'aireview',
-                description: 'Git Commit 前置 AI 分析工具，檢查程式碼安全性。',
                 longDescription: '在 Commit 前自動分析變動，找出潛在的安全漏洞或邏輯錯誤。',
                 reason: '避免不安全的程式碼流入生產環境。',
                 problem: '人為審查容易疏漏，需要自動化工具輔助。',
                 results: [
                     '有效攔截潛在的安全風險。',
                     '提升了程式碼審核的自動化程度。',
-                    '發佈到Pipy，用指令快速安裝。'
+                    '發佈到 PyPI，用指令快速安裝。'
                 ],
                 image: './assets/images/aireview.png',
                 galleryImages: [],
                 demoVideo: '',
                 categories: ['AI', 'API'],
-                technologies: ['Python', 'Git', 'Gemini API', 'Pipy'],
+                technologies: ['Python', 'Git', 'Gemini API', 'PyPI'],
                 github: 'https://github.com/Joy0130/aireview',
                 automate: 'https://drive.google.com/file/d/1DWzHsa7PrDYopaq8RoBmx-enYK3kEiAO/view?usp=sharing'
             },
             {
                 id: 'smart-commit',
-                title: 'aicommit',
-                description: '串接 Gemini API 自動生成符合 Conventional Commits 規範的 Git commit 訊息。',
                 longDescription: '利用 AI 自動分析程式碼變動，並生成結構化的 Commit 訊息，提升團隊協作效率。',
                 reason: '開發者撰寫的 Commit 訊息往往模糊不清，難以追蹤變動歷史。',
                 problem: '手動遵循規範耗時，且訊息品質參差不齊。',
@@ -2030,7 +2379,7 @@
                     '自動化生成高品質 Commit 訊息。',
                     '完全符合 Conventional Commits 標準。',
                     '提升了 Git 歷史記錄的可讀性。',
-                    '發佈到Pipy，用指令快速安裝。'
+                    '發佈到 PyPI，用指令快速安裝。'
                 ],
                 image: './assets/images/aicommit.png',
                 galleryImages: [],
@@ -2042,8 +2391,6 @@
             },
             {
                 id: 'web-ai-assistant',
-                title: 'Web AI Assistant',
-                description: '瀏覽器擴充工具，選取網頁文字或圖片即可獲得 AI 即時解釋。',
                 longDescription: '透過右鍵選單呼叫 AI 解釋選取的技術文字、圖片或程式碼，同時支援 Gemini、OpenAI、Claude 三種模型，並以 FastAPI 後端統一管理 API Key，回應內容以 Markdown 渲染並支援程式碼語法高亮。',
                 reason: '瀏覽器中閱讀技術文件時常遇到不熟悉的專有名詞或複雜的圖片或程式碼。',
                 problem: '時常需要切換視窗查詢會打斷思路。',
@@ -2074,8 +2421,6 @@
             },
             {
                 id: 'my-chatbot',
-                title: 'ChatBot',
-                description: '支援多模型切換（Gemini／Ollama）的多對話聊天機器人。',
                 longDescription: '個人練習專案以 React 前端、Flask 後端打造的聊天機器人，同時支援雲端 Google Gemini 與本機 Ollama 模型即時切換，具備多對話管理、localStorage 對話紀錄保存、TXT/PDF/DOCX 文件上傳分析，以及淺色/深色主題。',
                 reason: '可自由切換雲端與本機模型、且能保存對話紀錄的聊天介面。',
                 problem: '此專案為個人專案，主要為練習前後端串接API以及本地端模型與保存對話紀錄的聊天介面。',
@@ -2139,8 +2484,6 @@
             },
             {
                 id: 'python-fpns',
-                title: '推播系統',
-                description: '福委會推播系統。',
                 longDescription: '專為企業福委會設計的推播系統，即時發送福利資訊。',
                 reason: '福委會資訊傳遞效率低，且容易遺漏重要通知，串接公司開發的Portal App 推播API製作此系統，可以批次大量發送推播給公司同仁。',
                 problem: '手動發送通知耗時且難以追蹤。',
@@ -2165,8 +2508,6 @@
             },
             {
                 id: 'ftcoin',
-                title: 'FTCoin',
-                description: '賽博龐克風格的員工點數累積與獎品兌換系統。',
                 longDescription: '以 Django 開發的員工點數平台，支援 Keycloak SSO 與本地帳密雙重登入，員工可透過任務代碼兌換點數並於商城兌換獎品，具備排行榜、年度重置與帳號鎖定防暴力破解機制。',
                 reason: '企業內部活動與福利獎勵缺乏統一、有創意的平台。',
                 problem: '人工登記點數與獎品兌換效率低。',
@@ -2201,8 +2542,6 @@
             },
             {
                 id: 'pdf-spiltter',
-                title: 'PDF_Spiltter',
-                description: '純前端、免安裝的 PDF 批次分割工具。',
                 longDescription: '直接在本機端操作的 PDF 分割工具，使用 PDFlib 處理，支援拖曳上傳與多組頁碼範圍批次輸出，檔案全程不上傳伺服器，保障隱私安全。',
                 reason: '線上 PDF 分割服務大多需上傳檔案至伺服器，有資料安全與資安疑慮。',
                 problem: '需要快速分割PDF，且不想安裝額外軟體。',
@@ -2231,8 +2570,6 @@
             },
             {
                 id: 'pdf-compressor',
-                title: 'PDF_Compressor',
-                description: '高效能 PDF 及圖片 檔案壓縮工具。',
                 longDescription: '單機版 PDF 及圖片壓縮工具，能在保持清晰度的同時極大減小檔案體積。',
                 reason: '工作常有需要將 PDF 或圖片給AI進行分析，但現有的線上 PDF 和 圖片工具常有檔案大小限制，或需要付費訂閱，且無法確保個人資料安全。',
                 problem: '現有工具針對大型檔案需要付費，且有資安疑慮。',
@@ -2261,8 +2598,6 @@
             },
             {
                 id: 'line-notify',
-                title: 'LineNotify 提醒記事本',
-                description: '雲端全自動的 LINE 提醒記事本，免掛機即可定時通知。',
                 longDescription: '網頁負責記事的新增與管理(CRUD)，資料同步至 GitHub Gist；後端以 Google Apps Script 定時觸發器每分鐘檢查到期提醒，並透過 LINE Messaging API 主動推播通知，支援每日/每週/每月重複提醒。',
                 reason: '一般提醒工具需要裝置保持開啟，手機關螢幕或電腦關機就無法運作，或是需要另外找付費軟體來設定。',
                 problem: '穩定、免費、24 小時運作的提醒通知。',
@@ -2302,8 +2637,6 @@
             },
             {
                 id: 'ai-prompt',
-                title: 'AI-Prompt 小幫手',
-                description: '瀏覽器擴充工具，提供常用 AI 提示詞快速複製功能。',
                 longDescription: '當開啟Gemimi、ChatGPT、Claude網頁後右下方會自動顯示AI-Prompt 小幫手icon，點擊即可複製裡面建立的提示詞，直接貼上使用。',
                 reason: '開啟AI網頁後時常不知道要如何下Prompt，或者需要下長串的提示詞時，往往需要另外開啟整理Prompt的網頁查詢。',
                 problem: '需要重複輸入相同的提示詞，導致效率下降，設計好的Prompt要使用時找不到。',
@@ -2339,8 +2672,6 @@
             },
             {
                 id: 'pay-notify',
-                title: 'Pay Notification',
-                description: 'Pay Notify 繳費通知機器人',
                 longDescription: '以 Python 撰寫的自動化通知腳本，搭配 GitHub Actions 排程定期執行，用於監控 Gmail 郵件並提醒繳費或付款期限，避免人工追蹤疏漏。',
                 reason: '容易忘記繳款日期，導致逾期。',
                 problem: '缺乏自動化機制，逾期繳費可能造成額外費用或服務中斷。',
@@ -2363,8 +2694,6 @@
             },
             {
                 id: 'python-bank-linebot',
-                title: '台灣銀行查詢黃金價格與匯率 Line Bot',
-                description: '爬取台灣銀行的即時匯率資訊與黃金牌價。',
                 longDescription: '爬取台灣銀行官網即時匯率資訊與黃金牌價，透過 Line 介面讓使用者能隨時隨地查詢。',
                 reason: '頻繁開啟銀行網頁查詢匯率非常不便，需要更直觀的工具。',
                 problem: '可以快速使用line查詢台銀的匯率與黃金價格。',
@@ -2392,8 +2721,6 @@
             },
             {
                 id: 'Korean-daily',
-                title: '韓語學習小工具',
-                description: '韓語學習網頁。',
                 longDescription: '自行設計開發的韓語學習網頁，主要為韓國旅遊常用句子，並且有提供每日一句、例句總表、圖卡背誦、我的最愛收藏、語音朗讀、AI 例句生成，以及跨裝置的雲端備份。',
                 reason: '本身非常喜歡去韓國旅遊，之前都習慣用紙本或線上筆記本記下常用的韓語句子，但因為紙本筆記本比較不方便攜帶，線上筆記本無語音功能無法聽取句子發音，所以自行設計開發了這個網頁，可以透過這個網頁可以即時查閱。',
                 problem: '手寫筆記本不方便攜帶、線上筆記無語音功能。',
@@ -2427,8 +2754,6 @@
             },
             {
                 id: 'RPA',
-                title: '福委會生日禮券名單自動化',
-                description: 'Power Automate + RPA。',
                 longDescription: '以 Power Automate + RPA 實作的自動化流程，每月固定時間透過 RPA 自動登入資料庫系統下SQL指令抓取最新人員名單，最後將結果回寫至 Excel，並自動發信給福委會負責人。',
                 reason: '福委會每月都會向資訊部同仁要目前員工最新名單資料，資訊部同仁需要登入到資料庫，手動下SQL指令並將結過輸出貼到 Excel，最後再人工發信給福委會負責人。',
                 problem: '利用RPA技術自動化處理流程，減少每月重複人工操作。',
@@ -2447,8 +2772,6 @@
             },
                         {
                 id: 'RPAN',
-                title: '自動擷取工地每日廠商出勤名單',
-                description: 'Power Automate + RPA。',
                 longDescription: '以 Power Automate + RPA 實作的自動化流程，每天固定時間透過 RPA 自動登入公司內部系統抓取最新廠商人員出勤資料，最後將結果截圖，並自動發信給相關負責人。',
                 reason: '工地每日因應業主要求要在固定時間登入到公司內部系統，截圖抓取當日廠商人員出勤資料，最後再人工發信給相關負責人，有時工作忙就會忘記。',
                 problem: '利用RPA技術自動化處理流程，減少每日重複人工操作。',
@@ -2468,8 +2791,6 @@
             },
             {
                 id: 'registration-website',
-                title: 'Registration Website',
-                description: '以 Flask 開發的活動報名網站。',
                 longDescription: '提供活動課程報名、報名狀態管理與後台維護功能的 Web 應用',
                 reason: '個人練習實作 Web 應用系統。',
                 problem: '個人練習實作一個完整的 Web 應用系統來練習前後端技術的串接。',
@@ -2486,8 +2807,6 @@
             },
             {
                 id: 'power-apps',
-                title: 'Power apps-手機打卡',
-                description: '運用 Power apps Low Code 打造手機打卡APP。',
                 longDescription: '此為練習專案 Power apps 快速開發手機打卡應用程式。使用者可透過手機打卡，並將資料自動同步至 SharePoint 清單。此方案能免除人工記錄打卡資料的作業，大幅提升打卡效率與正確性。',
                 reason: '傳統打卡方式必須一定要到公司特定樓層打卡。',
                 problem: 'Power apps 可以在特定距離內進行打卡，此功能為試用版本。',
@@ -2511,7 +2830,7 @@
                 technologies: ['Microsoft Power Apps', 'SharePoint'],
                 //automate: 'https://drive.google.com/file/d/1XqJNdJ80nm6lgUCW3M_wD0EzJxUpESCi/view?usp=sharing'
             },
-        ];
+        ].map(project => ({ ...project, ...projectSummaries.get(project.id) }));
 
         const portfolioGrid = document.getElementById('portfolio-grid');
         const searchInput = document.getElementById('search-input');
@@ -2926,6 +3245,8 @@
             document.getElementById('modal-long-description').textContent = project.longDescription;
             document.getElementById('modal-reason').innerHTML = project.reason;
             document.getElementById('modal-problem').innerHTML = project.problem;
+            document.getElementById('bom-rag-flow').hidden = !project.showRagFlow;
+            document.getElementById('weekly-mcp-flow').hidden = !project.showMcpFlow;
             document.getElementById('modal-tech-tags').innerHTML = project.technologies.map(tech => `<span class="tech-tag">${tech}</span>`).join('');
             const githubLink = document.getElementById('modal-github-link');
             const automateLink = document.getElementById('modal-automate-link');
