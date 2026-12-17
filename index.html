@@ -1634,7 +1634,7 @@
                         <figcaption class="border-b border-hairline px-4 py-3 text-ink-secondary text-sm">
                             <span class="font-bold text-ink">同一個 MCP Server，兩種用戶端共用</span>
                             <span class="block mt-1">網頁問答框走 Streamable HTTP：wsr-mcp 以容器常駐，後端透過內部網路呼叫，適合多人同時從網頁使用。</span>
-                            <span class="block mt-1">Claude Desktop 走 stdio：Claude Desktop 在本機直接啟動 wsr-mcp，用標準輸入／輸出傳訊息，不需要開網路連接埠，適合個人在電腦上查詢。</span>
+                            <span class="block mt-1">同時支援 stdio 和 Streamable HTTP，可以直接串接外部AI 服務，只需要在 Nginx 開一個對外的 HTTPS 路徑，目前因有公司內部資料，沒有對外開放。</span>
                             <span class="block mt-1">兩種方式只差在連線方式，工具程式完全相同，用參數 <code>--transport</code> 切換。</span>
                         </figcaption>
                         <svg viewBox="-36 0 476 632" width="476" height="632" role="img"
